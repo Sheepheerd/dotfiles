@@ -68,8 +68,6 @@ in
 
       config = {
         dbtype = "pgsql";
-        adminpassFile = config.age.secrets.nextcloud-admin-pass.path;
-        adminuser = "admin";
       };
       settings = {
         trusted_domains = [
@@ -104,9 +102,8 @@ in
 
       virtualHosts = {
         "nextcloud.heerd.dev" = {
-          enableACME = true;
+          useACMEHost = "heerd.dev";
           forceSSL = true;
-          acmeRoot = null;
           # locations = {
           #   "/" = {
           #     # proxyPass = "http://${serviceName}";
