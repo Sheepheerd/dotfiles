@@ -31,6 +31,11 @@ in
     solis
     landing
   ];
+  "server/sure.age".publicKeys = [
+    system1
+    solis
+    landing
+  ];
   "server/nginx/jellyfin-domain.age".publicKeys = [
     system1
     solis

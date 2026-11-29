@@ -105,6 +105,7 @@ in
             "radical.heerd.dev" = serverIp;
             "bank.heerd.dev" = serverIp;
             "bank-import.heerd.dev" = serverIp;
+            "sure.heerd.dev" = serverIp;
             "cars.heerd.dev" = serverIp;
             "track.heerd.dev" = serverIp;
             "dash.heerd.dev" = serverIp;

@@ -193,6 +193,11 @@ in
       enableACME = true;
       forceSSL = true;
       acmeRoot = null;
+      # Web UI conversion fetches all SimpleFIN accounts in one request; over a
+      # long date range that outlasts nginx's 60s default and returns a 504
+      extraConfig = ''
+        fastcgi_read_timeout 600s;
+      '';
     };
 
     # Let the importer reach Firefly III locally instead of through tailscale DNS

@@ -64,7 +64,8 @@ in
         {
           Money =
             mkService server.firefly-iii "Firefly III" "bank" "firefly-iii.png" "Budget & transactions"
-            ++ mkService server.firefly-iii "Data Importer" "bank-import" "firefly-iii.png" "SimpleFIN bank import";
+            ++ mkService server.firefly-iii "Data Importer" "bank-import" "firefly-iii.png" "SimpleFIN bank import"
+            ++ mkService server.sure "Sure" "sure" "sure.png" "Net worth & investments";
         }
         {
           Media =
