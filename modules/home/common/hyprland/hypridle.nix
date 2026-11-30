@@ -21,38 +21,38 @@ in
           after_sleep_cmd = ''hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' '';
         };
 
-        listener = [
-          {
-            timeout = 150;
-            on-timeout = "brightnessctl -s set 10";
-            on-resume = "brightnessctl -r";
-          }
-          {
-            timeout = 150;
-            on-timeout = "brightnessctl -sd rgb:kbd_backlight set 0";
-            on-resume = "brightnessctl -rd rgb:kbd_backlight";
-          }
-        ]
-        ++ lib.optionals (!config.solarsystem.noAutoLock) [
-          {
-            timeout = 300;
-            on-timeout = "loginctl lock-session";
-          }
-        ]
-        ++ [
-          {
-            timeout = 330;
-            on-timeout = ''hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })' '';
-            on-resume = ''hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' '';
-          }
-        ]
-        # Screen still blanks on a noSleep host, it just never suspends after.
-        ++ lib.optionals (!config.solarsystem.noSleep) [
-          {
-            timeout = 1800;
-            on-timeout = "systemctl suspend";
-          }
-        ];
+        listener =
+          lib.optionals (!config.solarsystem.noScreenOff) [
+            {
+              timeout = 150;
+              on-timeout = "brightnessctl -s set 10";
+              on-resume = "brightnessctl -r";
+            }
+            {
+              timeout = 150;
+              on-timeout = "brightnessctl -sd rgb:kbd_backlight set 0";
+              on-resume = "brightnessctl -rd rgb:kbd_backlight";
+            }
+          ]
+          ++ lib.optionals (!config.solarsystem.noAutoLock) [
+            {
+              timeout = 300;
+              on-timeout = "loginctl lock-session";
+            }
+          ]
+          ++ lib.optionals (!config.solarsystem.noScreenOff) [
+            {
+              timeout = 330;
+              on-timeout = ''hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })' '';
+              on-resume = ''hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' '';
+            }
+          ]
+          ++ lib.optionals (!config.solarsystem.noSleep) [
+            {
+              timeout = 1800;
+              on-timeout = "systemctl suspend";
+            }
+          ];
 
       };
     };

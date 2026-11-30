@@ -1,3 +1,6 @@
+//@ pragma UseQApplication
+// Tray context menus (QsMenuAnchor) are platform menus and need a QApplication.
+
 import Quickshell
 import Quickshell.Io
 import qs

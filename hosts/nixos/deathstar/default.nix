@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   minimal,
   ...
 }:
@@ -11,6 +12,7 @@ let
     isLaptop = false;
     noSleep = true;
     noAutoLock = true;
+    noScreenOff = true;
     isNixos = true;
     isLinux = true;
     # sharescreen = "eDP-1";
@@ -30,6 +32,12 @@ in
   # The clocksource watchdog misfires during early boot on this board and drops
   # to hpet on some boots, which tanks game performance. The 5700G's TSC is fine.
   boot.kernelParams = [ "tsc=reliable" ];
+  # The default dirty_ratio lets ~6G of writes queue up in RAM, which then stalls
+  # everything while it flushes to the games HDD. Cap it so writeback starts early.
+  boot.kernel.sysctl = {
+    "vm.dirty_bytes" = 268435456; # 256M
+    "vm.dirty_background_bytes" = 67108864; # 64M
+  };
   networking = {
     hostName = "deathstar";
     interfaces.eno1.wakeOnLan.enable = true;
@@ -39,6 +47,18 @@ in
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+    extraCompatPackages = [
+      # Pinned ahead of nixpkgs' proton-ge-bin
+      (pkgs.proton-ge-bin.overrideAttrs (_: rec {
+        version = "GE-Proton11-11";
+        steamDisplayName = version;
+        toolName = "${version}-x86_64";
+        src = pkgs.fetchzip {
+          url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${version}/${toolName}.tar.gz";
+          hash = "sha256-3tVgf83IkteFtVo/bHd4yG1xCtPeuW8FXaTrHOLjvKQ=";
+        };
+      }))
+    ];
   };
   programs.gamemode.enable = true;
 
@@ -48,6 +68,7 @@ in
     hasBluetooth = true;
     # rootDisk = "/dev/nvme0n1";
     modules.youtube = true;
+    modules.minecraft = true;
     modules.dolphin = true;
     modules.zram = true;
     # modules.winboat = true;

@@ -12,6 +12,7 @@ in
     isLaptop = lib.mkEnableOption "laptop host";
     noSleep = lib.mkEnableOption "host never suspends or hibernates";
     noAutoLock = lib.mkEnableOption "host never locks on idle, only when locked manually";
+    noScreenOff = lib.mkEnableOption "host never dims or blanks its screens on idle";
     isNixos = lib.mkEnableOption "nixos host";
     isPublic = lib.mkEnableOption "is a public machine (no secrets)";
     isDarwin = lib.mkEnableOption "darwin host";

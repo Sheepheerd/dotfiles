@@ -29,6 +29,7 @@
 
         extraNixosPackages = lib.optionals config.solarsystem.isNixos [
           vesktop
+          discord
           pear-desktop
 
         ];

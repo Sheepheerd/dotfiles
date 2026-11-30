@@ -28,23 +28,25 @@ in
       ];
     };
 
-    environment.systemPackages = with pkgs; [
-      vlc
+    environment.systemPackages =
+      with pkgs;
+      [
+        vlc
 
-      # photocraft
-      # filmcraft
-      kdePackages.kdenlive
-      v4l-utils
-      scrcpy
-      gimp
-      audacity
-      godot
-      blender
-      inputs.nxasahi.packages.aarch64-linux.default
-      inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
-      uv
-      godot-ai
-    ];
+        # photocraft
+        # filmcraft
+        kdePackages.kdenlive
+        v4l-utils
+        scrcpy
+        gimp
+        audacity
+        godot
+        blender
+        inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
+        uv
+        godot-ai
+      ]
+      ++ lib.optional pkgs.stdenv.hostPlatform.isAarch64 inputs.nxasahi.packages.aarch64-linux.default;
 
     boot = {
       # Make v4l2loopback kernel module available to NixOS.
