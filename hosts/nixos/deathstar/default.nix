@@ -15,6 +15,7 @@ let
     noScreenOff = true;
     isNixos = true;
     isLinux = true;
+    modules.kdeconnect = true;
     # sharescreen = "eDP-1";
     profiles = {
       reduced = lib.mkIf (!minimal) true;
@@ -61,6 +62,10 @@ in
     ];
   };
   programs.gamemode.enable = true;
+
+  # Gaming mouse configuration: ratbagd (libratbag) daemon + Piper GUI
+  services.ratbagd.enable = true;
+  environment.systemPackages = [ pkgs.piper ];
 
   solarsystem = lib.recursiveUpdate {
     # firewall = lib.mkForce true;

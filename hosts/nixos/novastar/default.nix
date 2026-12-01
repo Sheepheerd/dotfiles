@@ -11,6 +11,7 @@ let
     isLaptop = true;
     isNixos = true;
     isLinux = true;
+    modules.kdeconnect = true;
     sharescreen = "eDP-1";
     profiles = {
       reduced = lib.mkIf (!minimal) true;
