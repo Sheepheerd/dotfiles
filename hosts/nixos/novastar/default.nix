@@ -75,7 +75,6 @@ in
   solarsystem = lib.recursiveUpdate {
     hasBluetooth = true;
     asahi = true;
-    modules.virt = false;
     modules.box = false;
     # modules.minecraft = true;
     modules.youtube = true;
