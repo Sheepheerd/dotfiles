@@ -23,6 +23,7 @@
         nginx = lib.mkDefault true;
         firefly-iii = lib.mkDefault true;
         sure = lib.mkDefault true;
+        bank-bridge = lib.mkDefault true;
         lubelogger = lib.mkDefault true;
         traccar = lib.mkDefault true;
         homepage = lib.mkDefault true;
@@ -34,6 +35,9 @@
         calibre = lib.mkDefault true;
         navidrome = lib.mkDefault true;
         futo-notes = lib.mkDefault true;
+        romm = lib.mkDefault true;
+        vaultwarden = lib.mkDefault true;
+        headplane = lib.mkDefault true;
       };
       filesystems = lib.mkDefault true;
 

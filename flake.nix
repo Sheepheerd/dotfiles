@@ -81,6 +81,11 @@
 
     agenix.url = "https://flakehub.com/f/ryantm/agenix/0.15.0.tar.gz";
 
+    bank-bridge = {
+      url = "github:NPontious/Bank-Bridge";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     openconnect-sso = {
       url = "github:jcszymansk/openconnect-sso";
       inputs.nixpkgs.follows = "nixpkgs-openconnect-sso";

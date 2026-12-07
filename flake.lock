@@ -56,6 +56,26 @@
         "type": "github"
       }
     },
+    "bank-bridge": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795543940,
+        "narHash": "sha256-ip6Nx/Q3zFzs9gS4H9uwT9APAc+xxA567GaQNzURc5E=",
+        "owner": "NPontious",
+        "repo": "Bank-Bridge",
+        "rev": "7ec268e0ef39acac913567262195e77aee144753",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NPontious",
+        "repo": "Bank-Bridge",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -909,6 +929,7 @@
         "agenix": "agenix",
         "apple-silicon": "apple-silicon",
         "artcraft": "artcraft",
+        "bank-bridge": "bank-bridge",
         "claude-code": "claude-code",
         "firefox-addons": "firefox-addons",
         "flake-parts": "flake-parts",

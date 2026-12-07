@@ -36,6 +36,16 @@ in
     solis
     landing
   ];
+  "server/bank-bridge.age".publicKeys = [
+    system1
+    solis
+    landing
+  ];
+  "server/romm.age".publicKeys = [
+    system1
+    solis
+    landing
+  ];
   "server/nginx/jellyfin-domain.age".publicKeys = [
     system1
     solis

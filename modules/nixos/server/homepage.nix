@@ -81,7 +81,9 @@ in
             ++ mkService server.paperless "Paperless" "paperless" "paperless-ngx.png" "Documents"
             ++ mkService server.nextcloud "Nextcloud" "nextcloud" "nextcloud.png" "Files"
             ++ mkService server.radicale "Radicale" "radical" "radicale.png" "Calendar & contacts"
-            ++ mkService server.futo-notes "Notes" "notes" "mdi-note-text" "FUTO notes";
+            ++ mkService server.futo-notes "Notes" "notes" "mdi-note-text" "FUTO notes"
+            ++ mkService server.vaultwarden "Vaultwarden" "vault" "vaultwarden.png" "Passwords"
+            ++ mkService server.headplane "Headplane" "hp" "headscale.png" "Tailnet admin";
         }
       ];
     };

@@ -114,6 +114,8 @@ in
             "bank.heerd.dev" = serverIp;
             "bank-import.heerd.dev" = serverIp;
             "sure.heerd.dev" = serverIp;
+            "bridge.heerd.dev" = serverIp;
+            "games.heerd.dev" = serverIp;
             "cars.heerd.dev" = serverIp;
             "track.heerd.dev" = serverIp;
             "dash.heerd.dev" = serverIp;
@@ -124,6 +126,8 @@ in
             # "deluge.heerd.dev" = serverIp;
             "joplin.heerd.dev" = serverIp;
             "notes.heerd.dev" = serverIp;
+            "vault.heerd.dev" = serverIp;
+            "hp.heerd.dev" = serverIp;
           };
         };
       };
