@@ -34,8 +34,9 @@ in
     # no public IPv6 exposure; the tailnet works over its 100.64.0.0/10 addresses
     enableIPv6 = false;
     defaultGateway = "192.168.0.1";
+    # blocky on :53 (plain resolv.conf has no port syntax)
     nameservers = [
-      "127.0.0.1#5353"
+      "127.0.0.1"
     ];
     interfaces.enp4s0 = {
       useDHCP = false;
