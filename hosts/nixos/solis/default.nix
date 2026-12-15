@@ -12,11 +12,13 @@ let
     isLaptop = false;
     isNixos = true;
     isLinux = true;
-    profiles.server = true;
   };
 in
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../../profiles/nixos/server
+  ];
 
   # Never bump this: it is the release this host's stateful data follows, not
   # the NixOS version it runs. Per host, so one host's change can't move another.
@@ -34,6 +36,9 @@ in
 
   networking = {
     hostName = "solis";
+    # Static address below; without this dhcpcd would run on every other
+    # interface (docker bridges), since hardware-configuration defaults it on
+    useDHCP = false;
     # no public IPv6 exposure; the tailnet works over its 100.64.0.0/10 addresses
     enableIPv6 = false;
     defaultGateway = "192.168.0.1";
@@ -68,10 +73,11 @@ in
   ];
 
   home-manager.users.${mainUser} = {
-    home.stateVersion = "25.11";
-    solarsystem = lib.mkMerge [
-      sharedOptions
-      { profiles.nixvim = true; }
+    imports = [
+      ../../../profiles/home/server
+      ../../../profiles/home/nixvim
     ];
+    home.stateVersion = "25.11";
+    solarsystem = sharedOptions;
   };
 }

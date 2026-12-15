@@ -2,18 +2,18 @@
 # jovian.nix -- Gaming
 #
 {
-  config,
   lib,
+  inputs,
   ...
 }:
 let
   gameuser = "sheep";
-  cfg = config.solarsystem.modules;
 in
 {
-  options.solarsystem.modules.jovian = lib.mkEnableOption "Enable jovian config";
+  # Imported only by the gaming profile, so the jovian options exist only there
+  imports = [ inputs.jovian.nixosModules.default ];
 
-  config = lib.mkIf cfg.jovian {
+  config = {
 
     # These are all the unfree dependencies required by `jovian.steam.enable`
     nixpkgs.config.allowUnfreePredicate =

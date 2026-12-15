@@ -1,7 +1,6 @@
-{ lib, config, ... }:
+{ lib, ... }:
 {
-  options.solarsystem.profiles.minimal = lib.mkEnableOption "is this a reduced personal host";
-  config = lib.mkIf config.solarsystem.profiles.minimal {
+  config = {
     solarsystem.modules = {
       general = lib.mkDefault true;
       # ssh = lib.mkDefault true;

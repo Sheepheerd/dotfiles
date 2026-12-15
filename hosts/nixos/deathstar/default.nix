@@ -17,17 +17,13 @@ let
     isLinux = true;
     modules.kdeconnect = true;
     # sharescreen = "eDP-1";
-    profiles = {
-      reduced = lib.mkIf (!minimal) true;
-      minimal = lib.mkIf minimal true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
-
+    (if minimal then ../../../profiles/nixos/minimal else ../../../profiles/nixos/reduced)
   ];
   boot.supportedFilesystems = [ "ntfs" ];
   # The clocksource watchdog misfires during early boot on this board and drops
@@ -82,25 +78,16 @@ in
       modules.dolphin = true;
       modules.zram = true;
       # modules.winboat = true;
-      # FIX
-      profiles = {
-        # btrfs = true;
-      };
     }
     sharedOptions
   ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = "26.05";
-    solarsystem = lib.mkMerge [
-      {
-        # lowResolution = "1280x800";
-        # highResolution = "1920x1080";
-        profiles = {
-          nixvim = true;
-        };
-      }
-      sharedOptions
+    imports = [
+      (if minimal then ../../../profiles/home/minimal else ../../../profiles/home/reduced)
+      ../../../profiles/home/nixvim
     ];
+    home.stateVersion = "26.05";
+    solarsystem = sharedOptions;
   };
 }

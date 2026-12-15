@@ -13,17 +13,14 @@ let
     isLinux = true;
     modules.kdeconnect = true;
     sharescreen = "eDP-1";
-    profiles = {
-      reduced = lib.mkIf (!minimal) true;
-      minimal = lib.mkIf minimal true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
-
+    ../../../modules/nixos/m1
+    (if minimal then ../../../profiles/nixos/minimal else ../../../profiles/nixos/reduced)
   ];
 
   # Never bump this: it is the release this host's stateful data follows, not
@@ -79,29 +76,19 @@ in
   solarsystem = lib.mkMerge [
     {
       hasBluetooth = true;
-      asahi = true;
-      modules.box = false;
       # modules.minecraft = true;
       modules.youtube = true;
 
-      # FIX
-      profiles = {
-        # btrfs = true;
-      };
     }
     sharedOptions
   ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = "25.11";
-    solarsystem = lib.mkMerge [
-      {
-        profiles = {
-          nixvim = true;
-        };
-
-      }
-      sharedOptions
+    imports = [
+      (if minimal then ../../../profiles/home/minimal else ../../../profiles/home/reduced)
+      ../../../profiles/home/nixvim
     ];
+    home.stateVersion = "25.11";
+    solarsystem = sharedOptions;
   };
 }

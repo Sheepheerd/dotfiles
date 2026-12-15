@@ -10,14 +10,13 @@ let
     isNixos = true;
     isLinux = true;
     isDedicatedGaming = false;
-    profiles = {
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
+    ../../../profiles/nixos/minimal
   ];
 
   # Never bump this: it is the release this host's stateful data follows, not
@@ -37,9 +36,6 @@ in
     {
       hasBluetooth = true;
       modules.kodi = true;
-      profiles = {
-        minimal = true;
-      };
     }
     sharedOptions
   ];

@@ -23,12 +23,7 @@
           modules = [
             inputs.agenix.nixosModules.default
             inputs.home-manager.nixosModules.home-manager
-            inputs.stylix.nixosModules.stylix
-            inputs.nixarr.nixosModules.default
-            inputs.jovian.nixosModules.default
-            inputs.nix-x86-on-aarch64.nixosModules.default
             "${self}/hosts/nixos/${configName}"
-            "${self}/profiles/nixos"
             "${self}/modules/nixos"
           ];
 
@@ -75,7 +70,6 @@
               };
               modules = [
                 "${self}/hosts/${type}/${configName}"
-                "${self}/profiles/home"
               ];
             };
         };

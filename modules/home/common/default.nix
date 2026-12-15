@@ -1,7 +1,28 @@
-{ lib, ... }:
-let
-  importNames = lib.solarsystem.readNix "modules/home/common";
-in
 {
-  imports = lib.solarsystem.mkImports importNames "modules/home/common";
+  imports = [
+    ./age.nix
+    ./desktop.nix
+    ./direnv.nix
+    ./dunst.nix
+    ./eza.nix
+    ./firefox.nix
+    ./fonts.nix
+    ./fuzzel.nix
+    ./ghostty.nix
+    ./git.nix
+    ./gnome-keyring.nix
+    ./gtk.nix
+    ./hyprland
+    ./kdeconnect.nix
+    ./omniwm
+    ./packages.nix
+    ./programs.nix
+    ./quickshell
+    ./settings.nix
+    ./sharedsetup.nix
+    ./ssh.nix
+    ./tmux.nix
+    ./vesktop.nix
+    ./zsh.nix
+  ];
 }

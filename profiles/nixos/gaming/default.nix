@@ -1,10 +1,12 @@
-{ lib, config, ... }:
+{ lib, ... }:
 {
-  options.solarsystem.profiles.gaming = lib.mkEnableOption "is this a gaming host";
-  config = lib.mkIf config.solarsystem.profiles.gaming {
-    solarsystem.modules = {
-      jovian = lib.mkDefault true;
+  imports = [
+    ../../../modules/nixos/gaming/jovian.nix
+    ../../../modules/nixos/client/stylix.nix
+  ];
 
+  config = {
+    solarsystem.modules = {
       bootloader = lib.mkDefault true;
       packages = lib.mkDefault true;
       general = lib.mkDefault true;
@@ -32,7 +34,6 @@
         ssh = lib.mkDefault true;
       };
       school = lib.mkDefault false;
-      stylix = lib.mkDefault true;
 
       # sunshine = lib.mkDefault true;
       # steam = lib.mkDefault true;

@@ -11,7 +11,7 @@
       startWhenNeeded = lib.mkForce false;
       settings = {
         PasswordAuthentication = false;
-        X11Forwarding = true;
+        X11Forwarding = false;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "prohibit-password";
       };

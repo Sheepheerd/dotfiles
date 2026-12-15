@@ -1,7 +1,8 @@
 { lib, config, ... }:
 {
-  options.solarsystem.profiles.reduced = lib.mkEnableOption "is this a reduced personal host";
-  config = lib.mkIf config.solarsystem.profiles.reduced {
+  imports = [ ../../../modules/nixos/client/stylix.nix ];
+
+  config = {
     solarsystem = {
 
       fonts.enable = lib.mkDefault true;
@@ -35,7 +36,6 @@
           ssh = lib.mkDefault true;
         };
         school = lib.mkDefault false;
-        stylix = lib.mkDefault true;
       };
 
     };

@@ -66,20 +66,12 @@ in
       home.username = "sheep";
       programs.home-manager.enable = true;
 
-      solarsystem = lib.mkMerge [
-        {
-          profiles = {
-            darwin = true;
-            nixvim = true;
-          };
-        }
-        sharedOptions
-      ];
+      solarsystem = sharedOptions;
 
       imports = [
         "${self}/modules/home"
-        "${self}/profiles/home/nixvim"
-        "${self}/profiles/home/darwin"
+        ../../../profiles/home/nixvim
+        ../../../profiles/home/darwin
       ];
     };
   };

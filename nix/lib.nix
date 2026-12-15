@@ -5,18 +5,7 @@ let
       inherit (inputs) systems;
       inherit (inputs.nixpkgs) lib;
     in
-    rec {
-      mkIfElseList =
-        p: yes: no:
-        lib.mkMerge [
-          (lib.mkIf p yes)
-          (lib.mkIf (!p) no)
-        ];
-
-      mkIfElse =
-        p: yes: no:
-        if p then yes else no;
-
+    {
       pkgsFor = lib.genAttrs (import systems) (
         system:
         import inputs.nixpkgs {
@@ -26,19 +15,6 @@ let
         }
       );
 
-      toCapitalized =
-        str:
-        if builtins.stringLength str == 0 then
-          ""
-        else
-          let
-            first = builtins.substring 0 1 str;
-            rest = builtins.substring 1 (builtins.stringLength str - 1) str;
-            upper = lib.toUpper first;
-            lower = lib.toLower rest;
-          in
-          upper + lower;
-
       mkTrueOption = lib.mkOption {
         type = lib.types.bool;
         default = true;
@@ -46,15 +22,7 @@ let
 
       mkStrong = lib.mkOverride 60;
 
-      # forEachSystem = f: lib.genAttrs (import systems) (system: f pkgsFor.${system});
-      forEachLinuxSystem =
-        f: lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: f pkgsFor.${system});
-
       readHosts = type: lib.attrNames (builtins.readDir "${self}/hosts/${type}");
-      readNix =
-        type: lib.filter (name: name != "default.nix") (lib.attrNames (builtins.readDir "${self}/${type}"));
-
-      mkImports = names: baseDir: lib.map (name: "${self}/${baseDir}/${name}") names;
     };
 in
 {

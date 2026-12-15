@@ -1,7 +1,10 @@
-{ lib, ... }:
-let
-  importNames = lib.solarsystem.readNix "modules/nixos/gaming";
-in
 {
-  imports = lib.solarsystem.mkImports importNames "modules/nixos/gaming";
+  imports = [
+    ./dolphin.nix
+    ./minecraft.nix
+    ./moonlight.nix
+    ./steam.nix
+    ./sunshine.nix
+    ./winboat.nix
+  ];
 }

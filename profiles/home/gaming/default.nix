@@ -1,7 +1,6 @@
-{ lib, config, ... }:
+{ lib, ... }:
 {
-  options.solarsystem.profiles.gaming = lib.mkEnableOption "is this a gaming host";
-  config = lib.mkIf config.solarsystem.profiles.gaming {
+  config = {
     solarsystem.modules = {
       packages = lib.mkDefault true;
       general = lib.mkDefault true;
