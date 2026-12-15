@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   config,
   pkgs,
@@ -10,9 +9,10 @@
 # Polls Gmail over IMAP for WPCU alert emails, parses them into accounts and
 # transactions, and serves them as a SimpleFIN endpoint for Sure / Firefly III.
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "bank-bridge";
   serviceUser = "bank-bridge";
-  domain = "bridge.heerd.dev";
+  domain = "bridge.${baseDomain}";
   # headscale already has 8080
   servicePort = 3015;
 in
@@ -26,7 +26,7 @@ in
     # IMAP_USER (Gmail address), IMAP_PASSWORD (Gmail app password),
     # IMAP_SEARCH_FROM (WPCU alert sender) and API_TOKEN
     age.secrets.bank-bridge-env = {
-      file = self + /secrets/server/bank-bridge.age;
+      file = ../../../secrets/server/bank-bridge.age;
       owner = serviceUser;
       mode = "0400";
     };
@@ -47,7 +47,7 @@ in
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       locations."/".proxyPass = "http://127.0.0.1:${toString servicePort}";
     };

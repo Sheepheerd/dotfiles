@@ -3,57 +3,27 @@
   lib,
   ...
 }:
-
 let
-
-  serviceUser = "navidrome";
-  serviceGroup = serviceUser;
-  cfg = config.solarsystem.modules.server.navidrome;
+  baseDomain = config.solarsystem.server.domain;
+  cfg = config.services.navidrome;
 in
 {
   options.solarsystem.modules.server.navidrome = lib.mkEnableOption "Enable navidrome service";
 
-  config = lib.mkIf cfg {
-
-    users = {
-      groups.${serviceGroup} = { };
-      users.${serviceUser} = {
-        group = lib.mkForce serviceGroup;
-        extraGroups = [
-          "users"
-        ];
-        isSystemUser = true;
-      };
-    };
-
-    # fileSystems."/var/lib/navidrome" = {
-    #   device = "/mnt/one-t-ssd/navidrome";
-    #   options = [ "bind" ];
-    # };
+  config = lib.mkIf config.solarsystem.modules.server.navidrome {
     services.navidrome = {
       enable = true;
-      group = "navidrome";
-      user = "navidrome";
-      settings = {
-
-        MusicFolder = "/mnt/one-t-ssd/navidrome_media/music";
-      };
-
+      settings.MusicFolder = "/mnt/one-t-ssd/navidrome_media/music";
     };
+    # The module creates the user; the library is shared with koel
+    users.users.${cfg.user}.extraGroups = [ "users" ];
 
-    services.nginx = {
+    systemd.services.navidrome.unitConfig.RequiresMountsFor = [ cfg.settings.MusicFolder ];
 
-      virtualHosts = {
-        "music.heerd.dev" = {
-          useACMEHost = "heerd.dev";
-          forceSSL = true;
-          locations = {
-            "/" = {
-              proxyPass = "http://127.0.0.1:4533";
-            };
-          };
-        };
-      };
+    services.nginx.virtualHosts."music.${baseDomain}" = {
+      useACMEHost = baseDomain;
+      forceSSL = true;
+      locations."/".proxyPass = "http://${cfg.settings.Address}:${toString cfg.settings.Port}";
     };
   };
 }

@@ -5,8 +5,6 @@
   ...
 }:
 
-with lib;
-
 let
   cfg = config.solarsystem.modules.fonts;
 in
@@ -41,7 +39,7 @@ in
 
     fonts.fontconfig.enable = true;
 
-    home.file.".local/share/fonts/fedora-system-fonts" = mkIf cfg.fontDirEnable {
+    home.file.".local/share/fonts/fedora-system-fonts" = lib.mkIf cfg.fontDirEnable {
       source = config.lib.file.mkOutOfStoreSymlink "/usr/share/fonts";
     };
   };

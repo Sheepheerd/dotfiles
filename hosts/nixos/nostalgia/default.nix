@@ -20,6 +20,10 @@ in
     ./hardware-configuration.nix
   ];
 
+  # Never bump this: it is the release this host's stateful data follows, not
+  # the NixOS version it runs. Per host, so one host's change can't move another.
+  system.stateVersion = "26.05";
+
   networking = {
     hostName = "nostalgia";
   };
@@ -29,11 +33,14 @@ in
     fileSystems."/".device = lib.mkForce "/dev/vda";
   };
 
-  solarsystem = lib.recursiveUpdate {
-    hasBluetooth = true;
-    modules.kodi = true;
-    profiles = {
-      minimal = true;
-    };
-  } sharedOptions;
+  solarsystem = lib.mkMerge [
+    {
+      hasBluetooth = true;
+      modules.kodi = true;
+      profiles = {
+        minimal = true;
+      };
+    }
+    sharedOptions
+  ];
 }

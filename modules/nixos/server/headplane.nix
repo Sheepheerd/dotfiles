@@ -7,8 +7,9 @@
 
 # Headplane: web UI for Headscale (served under /admin)
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "headplane";
-  domain = "hp.heerd.dev";
+  domain = "hp.${baseDomain}";
   servicePort = 3030;
   # Generated on first start, stays on the host (never in the store / repo)
   cookieSecret = "/var/lib/headplane/cookie_secret";
@@ -33,16 +34,17 @@ in
     };
 
     # Headplane wants exactly 32 chars; 24 random bytes -> 32 base64 chars
-    systemd.services.headplane.serviceConfig.ExecStartPre = pkgs.writeShellScript "headplane-cookie-secret" ''
-      if [ ! -s ${cookieSecret} ]; then
-        umask 077
-        ${pkgs.coreutils}/bin/head -c 24 /dev/urandom | ${pkgs.coreutils}/bin/base64 -w0 > ${cookieSecret}
-      fi
-    '';
+    systemd.services.headplane.serviceConfig.ExecStartPre =
+      pkgs.writeShellScript "headplane-cookie-secret" ''
+        if [ ! -s ${cookieSecret} ]; then
+          umask 077
+          ${pkgs.coreutils}/bin/head -c 24 /dev/urandom | ${pkgs.coreutils}/bin/base64 -w0 > ${cookieSecret}
+        fi
+      '';
 
     # Nginx virtual host w/ ACME DNS (tailnet-only by default)
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       locations."= /".return = "302 /admin/";
       locations."/" = {

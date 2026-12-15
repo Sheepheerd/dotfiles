@@ -4,6 +4,7 @@
   ...
 }:
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceUser = "calibre";
   serviceGroup = "calibre";
   serviceName = "calibre";
@@ -21,10 +22,14 @@ in
       };
     };
 
-    fileSystems."/var/lib/calibre-server" = {
-      fsType = "ext4";
+    fileSystems.${library} = {
       device = "/mnt/one-t-ssd/calibre";
-      options = [ "bind" ];
+      fsType = "none";
+      options = [
+        "bind"
+        "nofail"
+      ];
+      depends = [ "/mnt/one-t-ssd" ];
     };
     services = {
       calibre-server = {
@@ -56,16 +61,14 @@ in
       };
     };
 
-    # networking.firewall.allowedTCPPorts = [ 3001 ];
-
     services.nginx = {
       virtualHosts = {
-        "books.heerd.dev" = {
-          useACMEHost = "heerd.dev";
+        "books.${baseDomain}" = {
+          useACMEHost = baseDomain;
           forceSSL = true;
           locations = {
             "/" = {
-              proxyPass = "http://localhost:8095";
+              proxyPass = "http://${config.services.calibre-web.listen.ip}:${toString config.services.calibre-web.listen.port}";
               extraConfig = ''
                 client_max_body_size    0;
 
@@ -75,7 +78,11 @@ in
         };
       };
     };
-    systemd.services.calibre-web.after = [ "calibre-server.service" ];
+    systemd.services.calibre-server.unitConfig.RequiresMountsFor = [ library ];
+    systemd.services.calibre-web = {
+      after = [ "calibre-server.service" ];
+      unitConfig.RequiresMountsFor = [ library ];
+    };
 
   };
 

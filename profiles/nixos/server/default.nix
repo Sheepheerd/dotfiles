@@ -21,6 +21,7 @@
       server = {
         ssh = lib.mkDefault true;
         nginx = lib.mkDefault true;
+        blocky = lib.mkDefault true;
         firefly-iii = lib.mkDefault true;
         sure = lib.mkDefault true;
         bank-bridge = lib.mkDefault true;

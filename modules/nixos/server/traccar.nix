@@ -5,12 +5,14 @@
 }:
 
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "traccar";
-  domain = "track.heerd.dev";
+  domain = "track.${baseDomain}";
   servicePort = 8082;
 in
 {
-  options.solarsystem.modules.server.${serviceName} = lib.mkEnableOption "Enable Traccar GPS tracking";
+  options.solarsystem.modules.server.${serviceName} =
+    lib.mkEnableOption "Enable Traccar GPS tracking";
 
   config = lib.mkIf config.solarsystem.modules.server.${serviceName} {
     services.traccar = {
@@ -23,9 +25,13 @@ in
       };
     };
 
+    # The phone app reports straight to the OsmAnd port, not through nginx.
+    # Tailnet only: tailscale0 isn't a trusted interface.
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 5055 ];
+
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString servicePort}";

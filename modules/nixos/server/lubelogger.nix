@@ -5,8 +5,9 @@
 }:
 
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "lubelogger";
-  domain = "cars.heerd.dev";
+  domain = "cars.${baseDomain}";
   servicePort = 5000;
 in
 {
@@ -18,7 +19,7 @@ in
       enable = true;
       port = servicePort;
       settings = {
-        TZ = "America/New_York";
+        TZ = config.time.timeZone;
         LC_ALL = "en_US.UTF-8";
         LANG = "en_US.UTF-8";
       };
@@ -26,7 +27,7 @@ in
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString servicePort}";

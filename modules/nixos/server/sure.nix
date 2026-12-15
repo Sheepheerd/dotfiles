@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   config,
   pkgs,
@@ -10,9 +9,10 @@
 # /var/lib/sure) follow nixpkgs conventions so switching to an official
 # services.sure later only means replacing this file's internals.
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "sure";
   serviceUser = "sure";
-  domain = "sure.heerd.dev";
+  domain = "sure.${baseDomain}";
   servicePort = 3010;
   stateDir = "/var/lib/sure";
   package = pkgs.sure;
@@ -58,7 +58,7 @@ in
 
   config = lib.mkIf config.solarsystem.modules.server.${serviceName} {
     age.secrets.sure-env = {
-      file = self + /secrets/server/sure.age;
+      file = ../../../secrets/server/sure.age;
       owner = serviceUser;
       mode = "0400";
     };
@@ -141,9 +141,8 @@ in
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      enableACME = true;
+      useACMEHost = baseDomain;
       forceSSL = true;
-      acmeRoot = null;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString servicePort}";
         proxyWebsockets = true;

@@ -26,6 +26,10 @@ in
 
   ];
 
+  # Never bump this: it is the release this host's stateful data follows, not
+  # the NixOS version it runs. Per host, so one host's change can't move another.
+  system.stateVersion = "26.05";
+
   networking = {
     hostName = "novastar";
   };
@@ -72,26 +76,32 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
-  solarsystem = lib.recursiveUpdate {
-    hasBluetooth = true;
-    asahi = true;
-    modules.box = false;
-    # modules.minecraft = true;
-    modules.youtube = true;
+  solarsystem = lib.mkMerge [
+    {
+      hasBluetooth = true;
+      asahi = true;
+      modules.box = false;
+      # modules.minecraft = true;
+      modules.youtube = true;
 
-    # FIX
-    profiles = {
-      # btrfs = true;
-    };
-  } sharedOptions;
+      # FIX
+      profiles = {
+        # btrfs = true;
+      };
+    }
+    sharedOptions
+  ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = lib.mkForce "25.11";
-    solarsystem = lib.recursiveUpdate {
-      profiles = {
-        nixvim = true;
-      };
+    home.stateVersion = "25.11";
+    solarsystem = lib.mkMerge [
+      {
+        profiles = {
+          nixvim = true;
+        };
 
-    } sharedOptions;
+      }
+      sharedOptions
+    ];
   };
 }
