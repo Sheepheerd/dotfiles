@@ -34,6 +34,7 @@
         nextcloud = lib.mkDefault true;
         calibre = lib.mkDefault true;
         navidrome = lib.mkDefault true;
+        koel = lib.mkDefault true;
         futo-notes = lib.mkDefault true;
         romm = lib.mkDefault true;
         vaultwarden = lib.mkDefault true;

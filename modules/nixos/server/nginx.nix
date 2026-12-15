@@ -122,6 +122,7 @@ in
             "images.heerd.dev" = serverIp;
             "books.heerd.dev" = serverIp;
             "music.heerd.dev" = serverIp;
+            "koel.heerd.dev" = serverIp;
             "paperless.heerd.dev" = serverIp;
             # "deluge.heerd.dev" = serverIp;
             "joplin.heerd.dev" = serverIp;

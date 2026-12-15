@@ -71,6 +71,7 @@ in
           Media =
             mkService server.jellyfin "Jellyfin" "movies" "jellyfin.png" "Movies & shows"
             ++ mkService server.navidrome "Navidrome" "music" "navidrome.png" "Music"
+            ++ mkService server.koel "Koel" "koel" "koel.png" "Music uploads & library"
             ++ mkService server.calibre "Calibre" "books" "calibre-web.png" "Books"
             ++ mkService server.immich "Immich" "images" "immich.png" "Photos";
         }
