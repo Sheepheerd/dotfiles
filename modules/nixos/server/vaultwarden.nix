@@ -6,8 +6,9 @@
 
 # Vaultwarden: Bitwarden-compatible password manager server.
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "vaultwarden";
-  domain = "vault.heerd.dev";
+  domain = "vault.${baseDomain}";
   servicePort = 8222;
 in
 {
@@ -37,7 +38,7 @@ in
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       # Attachments / large vault imports
       extraConfig = ''

@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   config,
   pkgs,
@@ -7,10 +6,11 @@
 }:
 
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "firefly-iii";
   serviceUser = "firefly-iii";
-  domain = "bank.heerd.dev";
-  importerDomain = "bank-import.heerd.dev";
+  domain = "bank.${baseDomain}";
+  importerDomain = "bank-import.${baseDomain}";
   importer = config.services.firefly-iii-data-importer;
   autoImportName = "firefly-iii-simplefin-import";
   importConfig = config.age.secrets.firefly-simplefin-config.path;
@@ -22,19 +22,19 @@ in
     # Secrets
     age.secrets = {
       firefly-app-key = {
-        file = self + /secrets/server/firefly.appkey.age;
+        file = ../../../secrets/server/firefly.appkey.age;
         owner = serviceUser;
         group = "nginx";
         mode = "0440";
       };
       # FIREFLY_III_ACCESS_TOKEN + SIMPLEFIN_TOKEN for the data importer
       firefly-importer-env = {
-        file = self + /secrets/server/firefly-importer.age;
+        file = ../../../secrets/server/firefly-importer.age;
         mode = "0400";
       };
       # Import config JSON downloaded from the data importer web UI (account mapping)
       firefly-simplefin-config = {
-        file = self + /secrets/server/firefly-simplefin-config.age;
+        file = ../../../secrets/server/firefly-simplefin-config.age;
         owner = importer.user;
         group = importer.group;
         mode = "0400";
@@ -48,7 +48,7 @@ in
       enableNginx = true;
       virtualHost = domain;
       settings = {
-        TZ = "America/New_York";
+        TZ = config.time.timeZone;
         APP_ENV = "production";
         APP_KEY_FILE = config.age.secrets.firefly-app-key.path;
         DB_CONNECTION = "sqlite";
@@ -58,7 +58,7 @@ in
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
     };
 
@@ -69,7 +69,7 @@ in
       enableNginx = true;
       virtualHost = importerDomain;
       settings = {
-        TZ = "America/New_York";
+        TZ = config.time.timeZone;
         APP_ENV = "production";
         APP_URL = "https://${importerDomain}";
         FIREFLY_III_URL = "https://${domain}";
@@ -189,7 +189,7 @@ in
     };
 
     services.nginx.virtualHosts.${importerDomain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       acmeRoot = null;
       # Web UI conversion fetches all SimpleFIN accounts in one request; over a

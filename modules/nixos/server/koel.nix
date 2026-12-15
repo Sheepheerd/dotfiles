@@ -12,16 +12,19 @@
 # create the admin (admin@koel.dev / KoelIsCool) once, then change it in the UI:
 #   docker exec --user www-data koel php artisan koel:init --no-assets --no-interaction
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "koel";
-  domain = "koel.heerd.dev";
+  domain = "koel.${baseDomain}";
   servicePort = 3035;
 
   dataDir = "/var/lib/koel";
   musicDir = "/mnt/one-t-ssd/navidrome_media/music";
   networkName = "koel-net";
 
-  koelImage = "phanan/koel:10.0.0";
-  postgresImage = "postgres:16";
+  # Digest-pinned: a moving tag would change what runs without a config
+  # change. Bump by pulling the new tag and copying its digest here.
+  koelImage = "phanan/koel:10.0.0@sha256:2d65b7fabe6181aac8a5352c83a981e3183a219c25eb3e8f8ef1973e7c067901";
+  postgresImage = "postgres:16@sha256:33f923b05f64ca54ac4401c01126a6b92afe839a0aa0a52bc5aeb5cc958e5f20";
 
   # www-data inside the (Debian-based) koel image
   koelUid = "33";
@@ -189,7 +192,7 @@ in
     };
 
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString servicePort}";

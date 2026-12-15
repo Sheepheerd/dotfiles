@@ -4,10 +4,11 @@
   ...
 }:
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceUser = "paperless";
   serviceGroup = "paperless";
   serviceName = "paperless";
-  serviceDomain = "paperless.heerd.dev";
+  serviceDomain = "paperless.${baseDomain}";
   servicePort = 28981;
 in
 {
@@ -42,9 +43,25 @@ in
       };
     };
 
+    systemd.services =
+      lib.genAttrs
+        [
+          "paperless-consumer"
+          "paperless-scheduler"
+          "paperless-secret-key"
+          "paperless-task-queue"
+          "paperless-web"
+        ]
+        (_: {
+          unitConfig.RequiresMountsFor = [
+            config.services.paperless.mediaDir
+            config.services.paperless.dataDir
+          ];
+        });
+
     services.nginx = {
-      virtualHosts."paperless.heerd.dev" = {
-        useACMEHost = "heerd.dev";
+      virtualHosts."paperless.${baseDomain}" = {
+        useACMEHost = baseDomain;
         forceSSL = true;
 
         # locations."/" = {

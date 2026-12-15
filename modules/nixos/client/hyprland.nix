@@ -23,7 +23,9 @@
     # };
     # Plain hyprland.desktop never reaches graphical-session.target, so the
     # session-scoped user services (quickshell etc.) would silently not start.
-    services.displayManager.defaultSession = lib.mkIf (!config.solarsystem.isDedicatedGaming) "hyprland-uwsm";
+    services.displayManager.defaultSession = lib.mkIf (
+      !config.solarsystem.isDedicatedGaming
+    ) "hyprland-uwsm";
     services.displayManager.sddm = lib.mkIf (!config.solarsystem.isDedicatedGaming) {
       enable = true;
       wayland.enable = true;

@@ -5,18 +5,16 @@
   ...
 }:
 
-with lib;
-
 let
   cfg = config.solarsystem.modules.ageHome;
 in
 {
-  options.solarsystem.modules.ageHome = mkEnableOption "Enable age secrets and include agenix";
+  options.solarsystem.modules.ageHome = lib.mkEnableOption "Enable age secrets and include agenix";
 
   imports = [
     inputs.agenix.homeManagerModules.default
   ];
-  config = mkIf cfg.enable {
+  config = lib.mkIf cfg {
 
     # age.secrets."firefly.core.env" = {
     #   file = ./env/firefly.core.age;

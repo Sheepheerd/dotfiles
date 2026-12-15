@@ -59,33 +59,34 @@ in
 {
   options.solarsystem.modules.general = lib.mkEnableOption "general nix settings";
   config = lib.mkIf config.solarsystem.modules.general (
-    lib.recursiveUpdate {
+    lib.mkMerge [
+      {
 
-      nix = {
-        package = pkgs.nixVersions.nix_2_34;
-        settings = {
-          experimental-features = [
-            "nix-command"
-            "flakes"
-            "ca-derivations"
-            "cgroups"
-            "pipe-operators"
-          ];
-          trusted-users = [
-            "@wheel"
-            "${config.solarsystem.mainUser}"
-          ];
+        nix = {
+          package = pkgs.nixVersions.nix_2_34;
+          settings = {
+            experimental-features = [
+              "nix-command"
+              "flakes"
+              "ca-derivations"
+              "cgroups"
+              "pipe-operators"
+            ];
+            trusted-users = [
+              "@wheel"
+              "${config.solarsystem.mainUser}"
+            ];
+          };
         };
-      };
 
-      system.stateVersion = lib.mkDefault "26.05";
-
-      nixpkgs = {
-        overlays = [ outputs.overlays.default ];
-        config = {
-          allowUnfree = true;
+        nixpkgs = {
+          overlays = [ outputs.overlays.default ];
+          config = {
+            allowUnfree = true;
+          };
         };
-      };
-    } settings
+      }
+      settings
+    ]
   );
 }

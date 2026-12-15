@@ -1,6 +1,5 @@
 {
   self,
-  lib,
   ...
 }:
 let
@@ -29,8 +28,7 @@ in
     };
   };
 
-  home.stateVersion = lib.mkForce "25.05";
-  solarsystem = lib.recursiveUpdate {
-  } sharedOptions;
+  home.stateVersion = "25.05";
+  solarsystem = sharedOptions;
 
 }

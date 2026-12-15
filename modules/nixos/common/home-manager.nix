@@ -4,7 +4,6 @@
   config,
   lib,
   outputs,
-  globals,
   ...
 }:
 {
@@ -31,7 +30,6 @@
         inherit
           inputs
           outputs
-          globals
           ;
       };
     };

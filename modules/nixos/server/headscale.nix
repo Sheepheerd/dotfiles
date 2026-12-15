@@ -1,23 +1,21 @@
 {
-  self,
   config,
   lib,
   ...
 }:
 
-with lib;
-
 let
+  baseDomain = config.solarsystem.server.domain;
   cfg = config.solarsystem.modules;
-  domain = "headscale.heerd.dev";
-  serverIp = "100.64.0.5";
+  domain = "headscale.${baseDomain}";
+  serverIp = config.solarsystem.server.tailnetIp;
 in
 {
   options.solarsystem.modules = {
-    headscaleServer = mkEnableOption "Enable Headscale VPN service";
+    headscaleServer = lib.mkEnableOption "Enable Headscale VPN service";
 
   };
-  config = mkIf cfg.headscaleServer {
+  config = lib.mkIf cfg.headscaleServer {
     services.headscale = {
       enable = true;
       address = "127.0.0.1";
@@ -27,7 +25,7 @@ in
 
         dns = {
           override_local_dns = true;
-          base_domain = "tailnet.heerd.dev";
+          base_domain = "tailnet.${baseDomain}";
           magic_dns = true;
           nameservers = {
             global = [
@@ -52,24 +50,16 @@ in
         };
         policy = {
           mode = "file";
-          path = "${config.age.secrets.head-acl.path}";
+          path = config.age.secrets.head-acl.path;
         };
       };
 
     };
-    # The decrypted policy keeps the same /run/agenix path, so an ACL change alone
-    # would not restart headscale; key the restart on the encrypted file instead.
-    systemd.services.headscale.restartTriggers = [ config.age.secrets.head-acl.file ];
-
-    networking.firewall.allowedTCPPorts = [
-      80
-      443
-    ];
     services.nginx = {
-      virtualHosts."headscale.heerd.dev" = {
+      virtualHosts.${domain} = {
         # the only vhost reachable from the internet (443 is port-forwarded)
         tailnetOnly = false;
-        useACMEHost = "heerd.dev";
+        useACMEHost = baseDomain;
         forceSSL = true;
 
         locations."/" = {
@@ -81,26 +71,24 @@ in
     };
 
     age.secrets.head-acl = {
-      file = self + /secrets/server/head-acl.age;
+      file = ../../../secrets/server/head-acl.age;
       owner = "headscale";
       group = "headscale";
       mode = "0440";
     };
     age.secrets.cloud-dns = {
-      file = self + /secrets/server/cloud-dns.age;
+      file = ../../../secrets/server/cloud-dns.age;
       owner = config.services.cloudflare-ddns.user;
       group = config.services.cloudflare-ddns.group;
-      mode = "0440";
+      mode = "0400";
     };
 
     services.cloudflare-ddns = {
       enable = true;
 
-      credentialsFile = "${config.age.secrets.cloud-dns.path}";
+      credentialsFile = config.age.secrets.cloud-dns.path;
 
-      domains = [
-        "headscale.heerd.dev"
-      ];
+      domains = [ domain ];
 
       proxied = "false";
 

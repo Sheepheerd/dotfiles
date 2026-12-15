@@ -1,6 +1,5 @@
 {
   self,
-  lib,
   ...
 }:
 let
@@ -28,7 +27,6 @@ in
     };
   };
 
-  solarsystem = lib.recursiveUpdate {
-  } sharedOptions;
+  solarsystem = sharedOptions;
 
 }

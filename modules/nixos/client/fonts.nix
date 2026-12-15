@@ -5,17 +5,15 @@
   ...
 }:
 
-with lib;
-
 let
   cfg = config.solarsystem.fonts;
 in
 {
   options.solarsystem.fonts = {
-    enable = mkEnableOption "Enable custom fonts configuration";
+    enable = lib.mkEnableOption "Enable custom fonts configuration";
 
-    fontPackages = mkOption {
-      type = with types; listOf package;
+    fontPackages = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
       default = with pkgs; [
         corefonts
 
@@ -36,14 +34,14 @@ in
       description = "List of font packages to install";
     };
 
-    fontDirEnable = mkOption {
-      type = types.bool;
+    fontDirEnable = lib.mkOption {
+      type = lib.types.bool;
       default = true;
       description = "Enable fontDir for additional font loading";
     };
   };
 
-  config = mkIf cfg.enable {
+  config = lib.mkIf cfg.enable {
     fonts = {
       packages = cfg.fontPackages;
       fontDir.enable = cfg.fontDirEnable;

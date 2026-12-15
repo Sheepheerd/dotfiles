@@ -5,6 +5,7 @@
   ...
 }:
 let
+  baseDomain = config.solarsystem.server.domain;
   servicePort = 3001;
   serviceUser = "immich";
   serviceName = "immich";
@@ -36,6 +37,16 @@ in
 
     };
 
+    systemd.services =
+      lib.genAttrs
+        [
+          "immich-server"
+          "immich-machine-learning"
+        ]
+        (_: {
+          unitConfig.RequiresMountsFor = [ config.services.immich.mediaLocation ];
+        });
+
     # CHECK JOPLIN
     services.postgresql = {
       enable = true;
@@ -43,16 +54,14 @@ in
       dataDir = "/var/lib/postgresql/16";
     };
 
-    # networking.firewall.allowedTCPPorts = [ 3001 ];
-
     services.nginx = {
       virtualHosts = {
-        "images.heerd.dev" = {
-          useACMEHost = "heerd.dev";
+        "images.${baseDomain}" = {
+          useACMEHost = baseDomain;
           forceSSL = true;
           locations = {
             "/" = {
-              proxyPass = "http://localhost:3001";
+              proxyPass = "http://127.0.0.1:${toString servicePort}";
               proxyWebsockets = true;
               recommendedProxySettings = true;
               extraConfig = ''

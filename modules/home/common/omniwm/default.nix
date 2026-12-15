@@ -124,9 +124,7 @@ in
       }
       {
         assertion = !haveBaseline || duplicateChords == [ ];
-        message =
-          "omniwm: more than one action bound to: "
-          + lib.concatStringsSep ", " duplicateChords;
+        message = "omniwm: more than one action bound to: " + lib.concatStringsSep ", " duplicateChords;
       }
     ];
 

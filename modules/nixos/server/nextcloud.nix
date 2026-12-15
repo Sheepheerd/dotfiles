@@ -1,11 +1,11 @@
 {
   lib,
   config,
-  self,
   pkgs,
   ...
 }:
 let
+  baseDomain = config.solarsystem.server.domain;
 
   serviceUser = "nextcloud";
   serviceGroup = serviceUser;
@@ -17,7 +17,7 @@ in
   config = lib.mkIf config.solarsystem.modules.server.${serviceName} {
 
     age.secrets.nextcloud-admin-pass = {
-      file = self + /secrets/server/nextcloud-admin-pass.age;
+      file = ../../../secrets/server/nextcloud-admin-pass.age;
       owner = serviceUser;
       group = serviceGroup;
       mode = "0440";
@@ -33,10 +33,25 @@ in
     };
 
     fileSystems."/var/lib/nextcloud" = {
-      fsType = "ext4";
       device = "/mnt/two-t-hdd/${serviceName}";
-      options = [ "bind" ];
+      fsType = "none";
+      options = [
+        "bind"
+        "nofail"
+      ];
+      depends = [ "/mnt/two-t-hdd" ];
     };
+    systemd.services =
+      lib.genAttrs
+        [
+          "nextcloud-setup"
+          "nextcloud-cron"
+          "nextcloud-update-db"
+          "phpfpm-nextcloud"
+        ]
+        (_: {
+          unitConfig.RequiresMountsFor = [ "/var/lib/nextcloud" ];
+        });
 
     services.nextcloud = {
       enable = true;
@@ -44,7 +59,7 @@ in
       configureRedis = true;
       appstoreEnable = true;
 
-      hostName = "nextcloud.heerd.dev";
+      hostName = "nextcloud.${baseDomain}";
       https = true;
       home = "/var/lib/nextcloud";
       database.createLocally = true;
@@ -76,9 +91,9 @@ in
           # "100.113.25.38"
           "100.64.0.2"
           "solis"
-          "nextcloud.heerd.dev"
+          "nextcloud.${baseDomain}"
         ];
-        extraTrustedDomains = [ "nextcloud.heerd.dev" ];
+        extraTrustedDomains = [ "nextcloud.${baseDomain}" ];
         overwriteProtocol = "https";
 
         enabledPreviewProviders = [
@@ -101,8 +116,8 @@ in
     services.nginx = {
 
       virtualHosts = {
-        "nextcloud.heerd.dev" = {
-          useACMEHost = "heerd.dev";
+        "nextcloud.${baseDomain}" = {
+          useACMEHost = baseDomain;
           forceSSL = true;
           # locations = {
           #   "/" = {

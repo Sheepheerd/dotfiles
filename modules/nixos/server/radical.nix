@@ -3,63 +3,38 @@
   lib,
   ...
 }:
-
 let
-
-  serviceUser = "radicale";
-  serviceGroup = serviceUser;
-  cfg = config.solarsystem.modules.server.radicale;
+  baseDomain = config.solarsystem.server.domain;
+  cfg = config.services.radicale;
+  listen = "127.0.0.1:5232";
+  collections = "/mnt/one-t-ssd/radicale/collections";
 in
 {
   options.solarsystem.modules.server.radicale = lib.mkEnableOption "Enable radical service";
 
-  config = lib.mkIf cfg {
-
-    users = {
-      groups.${serviceGroup} = { };
-      users.${serviceUser} = {
-        group = lib.mkForce serviceGroup;
-        extraGroups = [
-          "users"
-        ];
-        # isSystemUser = true;
-      };
-    };
-
+  config = lib.mkIf config.solarsystem.modules.server.radicale {
     services.radicale = {
       enable = true;
       settings = {
-        server = {
-          hosts = [
-            "127.0.0.1:5232"
-            # "[::]:5232"
-          ];
-        };
-        auth = {
-          type = "none";
-        };
-        storage = {
-          filesystem_folder = "/mnt/one-t-ssd/radicale/collections";
-        };
+        server.hosts = [ listen ];
+        auth.type = "none";
+        storage.filesystem_folder = collections;
       };
     };
-    systemd.tmpfiles.rules = [ "d /mnt/one-t-ssd/radicale/collections 0750 radicale radicale -" ];
+    # The module creates the user
+    users.users.${cfg.user}.extraGroups = [ "users" ];
 
-    services.nginx = {
+    systemd.tmpfiles.rules = [ "d ${collections} 0750 ${cfg.user} ${cfg.group} -" ];
+    systemd.services.radicale.unitConfig.RequiresMountsFor = [ collections ];
 
-      virtualHosts = {
-        "radical.heerd.dev" = {
-          useACMEHost = "heerd.dev";
-          forceSSL = true;
-          locations = {
-            "/" = {
-              proxyPass = "http://127.0.0.1:5232";
-              extraConfig = ''
-                client_max_body_size 16M;
-              '';
-            };
-          };
-        };
+    services.nginx.virtualHosts."radical.${baseDomain}" = {
+      useACMEHost = baseDomain;
+      forceSSL = true;
+      locations."/" = {
+        proxyPass = "http://${listen}";
+        extraConfig = ''
+          client_max_body_size 16M;
+        '';
       };
     };
   };

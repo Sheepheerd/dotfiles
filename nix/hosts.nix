@@ -1,7 +1,7 @@
 { self, inputs, ... }:
 {
   flake =
-    { config, ... }:
+    _:
     let
       inherit (self) outputs;
       inherit (outputs) lib;
@@ -19,7 +19,6 @@
               minimal
               configName
               ;
-            inherit (config) globals;
           };
           modules = [
             inputs.agenix.nixosModules.default

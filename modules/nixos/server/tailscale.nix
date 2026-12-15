@@ -1,41 +1,27 @@
 { config, lib, ... }:
-
-with lib;
-
-let
-  cfg = config.solarsystem.modules;
-in
 {
-  options.solarsystem.modules = {
-    tailscaleServer = mkEnableOption "Enable Tailscale VPN service";
+  options.solarsystem.modules.tailscaleServer = lib.mkEnableOption "Tailscale on a server";
 
-  };
+  config = lib.mkIf config.solarsystem.modules.tailscaleServer {
+    solarsystem.modules.tailscale = true;
 
-  config = mkIf cfg.tailscaleServer {
-    services.tailscale = {
-      enable = true;
+    # tailscale0 is deliberately NOT a trusted interface: services that bind
+    # 0.0.0.0 (jellyfin, sure, bank-bridge, NFS, ...) would otherwise be open to
+    # every tailnet device, bypassing nginx. The tailnet gets 80/443 and SSH
+    # like everyone else; modules open anything else on tailscale0 explicitly.
+    solarsystem.tailscale.trustInterface = false;
 
-    };
-
-    networking = {
-      nftables.enable = true;
-      firewall = {
-        enable = true;
-        trustedInterfaces = [ "tailscale0" ];
-
-        allowedUDPPorts = [ config.services.tailscale.port ];
-
-        # Strict reverse path filtering breaks Tailscale exit node use and some subnet routing setups.
-        checkReversePath = "loose";
-      };
-
-      # networkmanager.unmanaged = [ "tailscale0" ];
-    };
-    systemd.services.tailscaled.serviceConfig.Environment = [
-      "TS_DEBUG_FIREWALL_MODE=nftables"
+    # `set` flags apply on every boot (`up` flags only run with an authKeyFile).
+    # No exit node on purpose: services are reached over the tailnet directly, and
+    # blocky already serves DNS to tailnet clients. To route a device's internet
+    # traffic through home (e.g. on public wifi), add "--advertise-exit-node" here,
+    # set `services.tailscale.useRoutingFeatures = "server"` for IP forwarding, and
+    # approve it with `headscale nodes approve-routes`.
+    services.tailscale.extraSetFlags = [
+      # clear any previously advertised routes (an old 0.0.0.0/0 exit route)
+      "--advertise-routes="
+      "--advertise-exit-node=false"
+      "--accept-dns=false"
     ];
-    systemd.network.wait-online.enable = false;
-    boot.initrd.systemd.network.wait-online.enable = false;
-
   };
 }

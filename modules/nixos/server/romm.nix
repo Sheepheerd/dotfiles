@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   config,
   ...
@@ -7,8 +6,9 @@
 
 # RomM: ROM library manager with the EmulatorJS in-browser player.
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "romm";
-  domain = "games.heerd.dev";
+  domain = "games.${baseDomain}";
   # headscale already has 8080
   servicePort = 3020;
   romDir = "/mnt/two-t-hdd/rom/library";
@@ -23,7 +23,7 @@ in
     # SCREENSCRAPER_USER, SCREENSCRAPER_PASSWORD, STEAMGRIDDB_API_KEY,
     # RETROACHIEVEMENTS_API_KEY. Read by systemd (root) as EnvironmentFile
     age.secrets.romm-env = {
-      file = self + /secrets/server/romm.age;
+      file = ../../../secrets/server/romm.age;
       mode = "0400";
     };
 
@@ -60,15 +60,17 @@ in
     };
 
     systemd.services =
-      lib.genAttrs [
-        "romm"
-        "romm-worker"
-        "romm-scheduler"
-        "romm-watcher"
-      ] (_: {
-        unitConfig.RequiresMountsFor = [ libraryDir ];
-        restartTriggers = [ config.age.secrets.romm-env.file ];
-      })
+      lib.genAttrs
+        [
+          "romm"
+          "romm-worker"
+          "romm-scheduler"
+          "romm-watcher"
+        ]
+        (_: {
+          unitConfig.RequiresMountsFor = [ libraryDir ];
+          restartTriggers = [ config.age.secrets.romm-env.file ];
+        })
       // {
         # Packaged romm-worker only listens on high/default/low, but RomM 5.x
         # enqueues library scans on "scans" and streaming on "streaming", so
@@ -82,7 +84,7 @@ in
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
     };
   };
