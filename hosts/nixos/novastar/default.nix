@@ -77,7 +77,7 @@ in
     {
       hasBluetooth = true;
       # modules.minecraft = true;
-      modules.youtube = true;
+      modules.youtube = false;
 
     }
     sharedOptions
