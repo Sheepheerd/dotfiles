@@ -27,9 +27,6 @@ in
           allowedUDPPorts = [ 53 ];
         });
 
-    # The host resolves through blocky too (networking.nameservers on the host)
-    networking.networkmanager.dns = "none";
-
     age.secrets.blocky = {
       file = ../../../secrets/server/blocky.age;
       mode = "0400";

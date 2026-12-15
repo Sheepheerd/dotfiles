@@ -1,12 +1,7 @@
-{ self, ... }:
-{
-  flake =
-    _:
-    let
-      inherit (self.outputs) lib;
-    in
-    {
-      nixosModules.default = import "${self}/modules/nixos" { inherit lib; };
-      homeModules = import "${self}/modules/home" { inherit lib; };
-    };
+_: {
+  flake = {
+    # The modules expect the specialArgs nix/hosts.nix passes (inputs, self)
+    nixosModules.default = ../modules/nixos;
+    homeModules.default = ../modules/home;
+  };
 }

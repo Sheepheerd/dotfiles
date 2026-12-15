@@ -9,15 +9,13 @@ let
     isLaptop = false;
     isNixos = false;
     isLinux = true;
-    profiles = {
-      reduced = true;
-    };
   };
 in
 {
 
   imports = [
     "${self}/modules/home"
+    ../../../profiles/home/reduced
   ];
 
   nixpkgs = {

@@ -1,7 +1,10 @@
-{ lib, ... }:
-let
-  importNames = lib.solarsystem.readNix "modules/home/common/hyprland";
-in
 {
-  imports = lib.solarsystem.mkImports importNames "modules/home/common/hyprland";
+  imports = [
+    ./config.nix
+    ./hypridle.nix
+    ./hyprland.nix
+    ./hyprlock.nix
+    ./hyprmon.nix
+    ./variables.nix
+  ];
 }

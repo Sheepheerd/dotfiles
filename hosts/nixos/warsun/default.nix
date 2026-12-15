@@ -10,15 +10,13 @@ let
     isNixos = true;
     isLinux = true;
     isDedicatedGaming = true;
-    profiles = {
-      gaming = true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
+    ../../../profiles/nixos/gaming
   ];
 
   # Never bump this: it is the release this host's stateful data follows, not
@@ -33,23 +31,16 @@ in
   solarsystem = lib.mkMerge [
     {
       hasBluetooth = true;
-      # FIX
-      profiles = {
-        # btrfs = true;
-      };
     }
     sharedOptions
   ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = "25.11";
-    solarsystem = lib.mkMerge [
-      {
-        profiles = {
-          nixvim = true;
-        };
-      }
-      sharedOptions
+    imports = [
+      ../../../profiles/home/gaming
+      ../../../profiles/home/nixvim
     ];
+    home.stateVersion = "25.11";
+    solarsystem = sharedOptions;
   };
 }

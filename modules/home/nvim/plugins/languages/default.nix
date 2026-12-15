@@ -1,10 +1,13 @@
 {
-  lib,
-  ...
-}:
-let
-  importNames = lib.solarsystem.readNix "modules/home/nvim/plugins/languages";
-in
-{
-  imports = lib.solarsystem.mkImports importNames "modules/home/nvim/plugins/languages";
+  imports = [
+    ./godot.nix
+    ./js.nix
+    ./lisp.nix
+    ./nix.nix
+    ./rustaceanvim.nix
+    ./tree-sitter.nix
+    ./typst-preview.nix
+    ./whichpy.nix
+    ./youtube.nix
+  ];
 }
