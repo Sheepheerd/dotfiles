@@ -57,6 +57,10 @@ in
       };
 
     };
+    # The decrypted policy keeps the same /run/agenix path, so an ACL change alone
+    # would not restart headscale; key the restart on the encrypted file instead.
+    systemd.services.headscale.restartTriggers = [ config.age.secrets.head-acl.file ];
+
     networking.firewall.allowedTCPPorts = [
       80
       443
