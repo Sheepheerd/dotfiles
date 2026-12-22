@@ -11,7 +11,6 @@
         enable = true;
         enableZshIntegration = true;
       };
-      mpv.enable = true;
       jq.enable = true;
       ripgrep.enable = true;
       fzf.enable = true;

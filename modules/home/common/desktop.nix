@@ -41,14 +41,6 @@
         "image/webp" = [ "firefox.desktop" ];
         "image/vnd.adobe.photoshop" = [ "gimp.desktop" ];
         "image/vnd.dxf" = [ "org.inkscape.Inkscape.desktop" ];
-        "audio/flac" = [ "mpv.desktop" ];
-        "audio/mp3" = [ "mpv.desktop" ];
-        "audio/ogg" = [ "mpv.desktop" ];
-        "audio/wav" = [ "mpv.desktop" ];
-        "video/mp4" = [ "umpv.desktop" ];
-        "video/mkv" = [ "umpv.desktop" ];
-        "video/flv" = [ "umpv.desktop" ];
-        "video/3gp" = [ "umpv.desktop" ];
         "application/pdf" = [ "firefox.desktop" ];
         "application/metalink+xml" = [ "nvim.desktop" ];
         "application/sql" = [ "nvim.desktop" ];

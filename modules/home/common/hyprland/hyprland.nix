@@ -13,7 +13,6 @@ in
 
   config = lib.mkIf cfg {
     home.packages = with pkgs; [
-      clippy
       awww
       grim
       slurp
