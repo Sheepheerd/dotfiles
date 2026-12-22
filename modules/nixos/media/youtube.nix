@@ -42,6 +42,7 @@ in
         audacity
         godot
         blender
+        zoom-us
         inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
         uv
         godot-ai

@@ -60,26 +60,22 @@ let
       }
     else
       {
+        # Acer KG251Q, the only monitor. Set up anything else plugged in with hyprmon.
         primary = {
           output = "DP-3";
           mode = "1920x1080@144";
           position = "0x0";
           scale = 1;
         };
-        # 60 rather than the panel's 75: fewer competing vblanks against DP-3's 144.
-        # comment out if using as standalone
-        secondary = {
-          output = "HDMI-A-1";
-          mode = "1920x1080@75";
-          position = "-1920x0";
-          scale = 1;
-        };
+        secondary = null;
       };
 
   # Second-monitor default. Copied over monitors-local.lua on every rebuild
   # unless hyprmon wrote that file (see home.activation below).
   monitorsDefault = ''
     -- Nix default, rewritten on every rebuild. Run hyprmon to override.
+  ''
+  + lib.optionalString (monitor.secondary != null) ''
     hl.monitor(${lib.generators.toLua { } monitor.secondary})
   '';
 
