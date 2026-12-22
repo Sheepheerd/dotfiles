@@ -16,8 +16,10 @@ in
 
     };
 
+    systemd.services.nfs-server.unitConfig.RequiresMountsFor = [ "/mnt/two-t-hdd" ];
+
     # NFS for LAN clients only
-    networking.firewall.interfaces.enp4s0 = {
+    networking.firewall.interfaces.${config.solarsystem.server.lan.interface} = {
       allowedTCPPorts = [ 2049 ];
       allowedUDPPorts = [ 2049 ];
     };

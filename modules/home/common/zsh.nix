@@ -123,16 +123,12 @@ in
         t = "tmux a";
         vim = "nvim";
         ls = "eza";
-        cat = "bat";
         grep = "rg";
 
         update-d = "sudo nixos-rebuild switch --flake ~/.dotfiles#deathstar";
         update-n = "sudo nixos-rebuild switch --flake ~/.dotfiles#novastar";
         update-s = "sudo nixos-rebuild switch --flake ~/.dotfiles#solis";
 
-        # school related
-        fry = "ssh w947sxg@fry.cs.wright.edu";
-        wvpn = "export QT_QPA_PLATFORM=xcb openconnect-sso --server wsu-vpn.wright.edu";
       };
 
       plugins = [

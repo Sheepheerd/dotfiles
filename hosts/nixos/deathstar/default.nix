@@ -17,17 +17,13 @@ let
     isLinux = true;
     modules.kdeconnect = true;
     # sharescreen = "eDP-1";
-    profiles = {
-      reduced = lib.mkIf (!minimal) true;
-      minimal = lib.mkIf minimal true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
-
+    (if minimal then ../../../profiles/nixos/minimal else ../../../profiles/nixos/reduced)
   ];
   boot.supportedFilesystems = [ "ntfs" ];
   # The clocksource watchdog misfires during early boot on this board and drops
@@ -39,6 +35,10 @@ in
     "vm.dirty_bytes" = 268435456; # 256M
     "vm.dirty_background_bytes" = 67108864; # 64M
   };
+  # Never bump this: it is the release this host's stateful data follows, not
+  # the NixOS version it runs. Per host, so one host's change can't move another.
+  system.stateVersion = "26.05";
+
   networking = {
     hostName = "deathstar";
     interfaces.eno1.wakeOnLan.enable = true;
@@ -67,30 +67,27 @@ in
   services.ratbagd.enable = true;
   environment.systemPackages = [ pkgs.piper ];
 
-  solarsystem = lib.recursiveUpdate {
-    # firewall = lib.mkForce true;
-    # wallpaper = self + /files/wallpaper/lenovowp.png;
-    hasBluetooth = true;
-    # rootDisk = "/dev/nvme0n1";
-    modules.youtube = true;
-    modules.minecraft = true;
-    modules.dolphin = true;
-    modules.zram = true;
-    # modules.winboat = true;
-    # FIX
-    profiles = {
-      # btrfs = true;
-    };
-  } sharedOptions;
+  solarsystem = lib.mkMerge [
+    {
+      # firewall = lib.mkForce true;
+      # wallpaper = self + /files/wallpaper/lenovowp.png;
+      hasBluetooth = true;
+      # rootDisk = "/dev/nvme0n1";
+      modules.youtube = true;
+      modules.minecraft = true;
+      modules.dolphin = true;
+      modules.zram = true;
+      # modules.winboat = true;
+    }
+    sharedOptions
+  ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = lib.mkForce "26.05";
-    solarsystem = lib.recursiveUpdate {
-      # lowResolution = "1280x800";
-      # highResolution = "1920x1080";
-      profiles = {
-        nixvim = true;
-      };
-    } sharedOptions;
+    imports = [
+      (if minimal then ../../../profiles/home/minimal else ../../../profiles/home/reduced)
+      ../../../profiles/home/nixvim
+    ];
+    home.stateVersion = "26.05";
+    solarsystem = sharedOptions;
   };
 }

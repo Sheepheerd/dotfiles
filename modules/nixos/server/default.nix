@@ -1,7 +1,30 @@
-{ lib, ... }:
-let
-  importNames = lib.solarsystem.readNix "modules/nixos/server";
-in
 {
-  imports = lib.solarsystem.mkImports importNames "modules/nixos/server";
+  imports = [
+    ./age.nix
+    ./bank-bridge.nix
+    ./blocky.nix
+    ./calibre.nix
+    ./filesystems.nix
+    ./firefly-iii.nix
+    ./futo-notes-server.nix
+    ./headplane.nix
+    ./headscale.nix
+    ./homepage.nix
+    ./immich.nix
+    ./jellyfin.nix
+    ./koel.nix
+    ./lubelogger.nix
+    ./navidrome.nix
+    ./nextcloud.nix
+    ./nginx.nix
+    ./options.nix
+    ./paperless.nix
+    ./radical.nix
+    ./romm.nix
+    ./ssh.nix
+    ./sure.nix
+    ./tailscale.nix
+    ./traccar.nix
+    ./vaultwarden.nix
+  ];
 }

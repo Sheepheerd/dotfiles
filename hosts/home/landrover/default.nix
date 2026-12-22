@@ -1,6 +1,5 @@
 {
   self,
-  lib,
   ...
 }:
 let
@@ -10,17 +9,15 @@ let
     isLaptop = true;
     isNixos = false;
     isLinux = true;
-    profiles = {
-      reduced = true;
-      nixvim = true;
-      laptop = true;
-    };
   };
 in
 {
 
   imports = [
     "${self}/modules/home"
+    ../../../profiles/home/reduced
+    ../../../profiles/home/nixvim
+    ../../../profiles/home/laptop
   ];
 
   nixpkgs = {
@@ -29,8 +26,7 @@ in
     };
   };
 
-  home.stateVersion = lib.mkForce "25.05";
-  solarsystem = lib.recursiveUpdate {
-  } sharedOptions;
+  home.stateVersion = "25.05";
+  solarsystem = sharedOptions;
 
 }

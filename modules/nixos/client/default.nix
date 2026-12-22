@@ -1,7 +1,26 @@
-{ lib, ... }:
-let
-  importNames = lib.solarsystem.readNix "modules/nixos/client";
-in
 {
-  imports = lib.solarsystem.mkImports importNames "modules/nixos/client";
+  imports = [
+    ./amd.nix
+    ./appimage.nix
+    ./blueman.nix
+    ./fonts.nix
+    ./gnome-keyring.nix
+    ./gnome.nix
+    ./hardware.nix
+    ./hyprland.nix
+    ./kdeconnect.nix
+    ./mullvad.nix
+    ./network.nix
+    ./nvidia.nix
+    ./packages.nix
+    ./pipewire.nix
+    ./printing.nix
+    ./programs.nix
+    ./school.nix
+    ./sddm
+    ./tailscale.nix
+    ./udev.nix
+    ./virt.nix
+    ./zsh.nix
+  ];
 }

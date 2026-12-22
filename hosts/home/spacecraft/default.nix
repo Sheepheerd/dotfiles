@@ -1,6 +1,5 @@
 {
   self,
-  lib,
   ...
 }:
 let
@@ -10,15 +9,13 @@ let
     isLaptop = false;
     isNixos = false;
     isLinux = true;
-    profiles = {
-      reduced = true;
-    };
   };
 in
 {
 
   imports = [
     "${self}/modules/home"
+    ../../../profiles/home/reduced
   ];
 
   nixpkgs = {
@@ -28,7 +25,6 @@ in
     };
   };
 
-  solarsystem = lib.recursiveUpdate {
-  } sharedOptions;
+  solarsystem = sharedOptions;
 
 }

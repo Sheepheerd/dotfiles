@@ -62,21 +62,16 @@ in
     extraSpecialArgs = { inherit inputs; };
 
     users."${mainUser}" = {
-      home.stateVersion = lib.mkForce "25.11";
+      home.stateVersion = "25.11";
       home.username = "sheep";
       programs.home-manager.enable = true;
 
-      solarsystem = lib.recursiveUpdate {
-        profiles = {
-          darwin = true;
-          nixvim = true;
-        };
-      } sharedOptions;
+      solarsystem = sharedOptions;
 
       imports = [
         "${self}/modules/home"
-        "${self}/profiles/home/nixvim"
-        "${self}/profiles/home/darwin"
+        ../../../profiles/home/nixvim
+        ../../../profiles/home/darwin
       ];
     };
   };
@@ -84,10 +79,13 @@ in
   system.stateVersion = 4;
 
   ids.gids.nixbld = 350;
-  solarsystem = lib.recursiveUpdate {
-    homeDir = "/Users/${mainUser}";
-    flakePath = "/Users/${mainUser}/.dotfiles";
-  } sharedOptions;
+  solarsystem = lib.mkMerge [
+    {
+      homeDir = "/Users/${mainUser}";
+      flakePath = "/Users/${mainUser}/.dotfiles";
+    }
+    sharedOptions
+  ];
 
   homebrew = {
     enable = true;

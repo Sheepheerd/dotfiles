@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  globals,
   ...
 }:
 let
@@ -21,7 +20,7 @@ in
     isBtrfs = lib.mkEnableOption "use btrfs filesystem";
     mainUser = lib.mkOption {
       type = lib.types.str;
-      default = if (!config.solarsystem.minimal) then globals.user.name else "sheep";
+      default = "sheep";
     };
     homeDir = lib.mkOption {
       type = lib.types.str;

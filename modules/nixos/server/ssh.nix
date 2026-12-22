@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   config,
   ...
@@ -12,7 +11,7 @@
       startWhenNeeded = lib.mkForce false;
       settings = {
         PasswordAuthentication = false;
-        X11Forwarding = true;
+        X11Forwarding = false;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "prohibit-password";
       };
@@ -24,13 +23,13 @@
       # ];
     };
     users.users."${config.solarsystem.mainUser}".openssh.authorizedKeys.keyFiles = [
-      (self + /secrets/keys/ssh/deathstar.pub)
-      (self + /secrets/keys/ssh/novastar.pub)
+      (../../../secrets/keys/ssh/deathstar.pub)
+      (../../../secrets/keys/ssh/novastar.pub)
     ];
     users.users.root.openssh.authorizedKeys.keyFiles = [
-      (self + /secrets/keys/ssh/novastar-root.pub)
-      # (self + /secrets/keys/ssh/yubikey.pub)
-      # (self + /secrets/keys/ssh/magicant.pub)
+      (../../../secrets/keys/ssh/novastar-root.pub)
+      # (../../../secrets/keys/ssh/yubikey.pub)
+      # (../../../secrets/keys/ssh/magicant.pub)
     ];
     security.sudo.extraConfig = ''
       Defaults    env_keep+=SSH_AUTH_SOCK

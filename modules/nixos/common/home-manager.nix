@@ -4,7 +4,6 @@
   config,
   lib,
   outputs,
-  globals,
   ...
 }:
 {
@@ -20,7 +19,6 @@
       users."${config.solarsystem.mainUser}".imports = [
         {
           imports = [
-            "${self}/profiles/home"
             "${self}/modules/home"
           ];
           home.stateVersion = lib.mkDefault config.system.stateVersion;
@@ -31,7 +29,6 @@
         inherit
           inputs
           outputs
-          globals
           ;
       };
     };

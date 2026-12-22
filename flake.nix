@@ -46,11 +46,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixarr = {
-      url = "github:rasmus-kirk/nixarr";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     artcraft.url = "github:Hy4ri/artcraft-flake";
 
     nix-x86-on-aarch64 = {
@@ -81,6 +76,11 @@
 
     agenix.url = "https://flakehub.com/f/ryantm/agenix/0.15.0.tar.gz";
 
+    bank-bridge = {
+      url = "github:NPontious/Bank-Bridge";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     openconnect-sso = {
       url = "github:jcszymansk/openconnect-sso";
       inputs.nixpkgs.follows = "nixpkgs-openconnect-sso";
@@ -95,6 +95,7 @@
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     godotdev-nvim = {
       url = "github:Mathijs-Bakker/godotdev.nvim";
       flake = false;
@@ -108,7 +109,6 @@
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        ./nix/globals.nix
         ./nix/hosts.nix
         ./nix/overlays.nix
         ./nix/lib.nix

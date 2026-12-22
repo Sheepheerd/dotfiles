@@ -13,18 +13,19 @@ let
     isLinux = true;
     modules.kdeconnect = true;
     sharescreen = "eDP-1";
-    profiles = {
-      reduced = lib.mkIf (!minimal) true;
-      minimal = lib.mkIf minimal true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
-
+    ../../../modules/nixos/m1
+    (if minimal then ../../../profiles/nixos/minimal else ../../../profiles/nixos/reduced)
   ];
+
+  # Never bump this: it is the release this host's stateful data follows, not
+  # the NixOS version it runs. Per host, so one host's change can't move another.
+  system.stateVersion = "26.05";
 
   networking = {
     hostName = "novastar";
@@ -72,27 +73,22 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
-  solarsystem = lib.recursiveUpdate {
-    hasBluetooth = true;
-    asahi = true;
-    modules.virt = false;
-    modules.box = false;
-    # modules.minecraft = true;
-    modules.youtube = true;
+  solarsystem = lib.mkMerge [
+    {
+      hasBluetooth = true;
+      # modules.minecraft = true;
+      modules.youtube = false;
 
-    # FIX
-    profiles = {
-      # btrfs = true;
-    };
-  } sharedOptions;
+    }
+    sharedOptions
+  ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = lib.mkForce "25.11";
-    solarsystem = lib.recursiveUpdate {
-      profiles = {
-        nixvim = true;
-      };
-
-    } sharedOptions;
+    imports = [
+      (if minimal then ../../../profiles/home/minimal else ../../../profiles/home/reduced)
+      ../../../profiles/home/nixvim
+    ];
+    home.stateVersion = "25.11";
+    solarsystem = sharedOptions;
   };
 }

@@ -10,36 +10,37 @@ let
     isNixos = true;
     isLinux = true;
     isDedicatedGaming = true;
-    profiles = {
-      gaming = true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
+    ../../../profiles/nixos/gaming
   ];
+
+  # Never bump this: it is the release this host's stateful data follows, not
+  # the NixOS version it runs. Per host, so one host's change can't move another.
+  system.stateVersion = "26.05";
 
   networking = {
     hostName = "warsun";
     interfaces.eno1.wakeOnLan.enable = true;
   };
 
-  solarsystem = lib.recursiveUpdate {
-    hasBluetooth = true;
-    # FIX
-    profiles = {
-      # btrfs = true;
-    };
-  } sharedOptions;
+  solarsystem = lib.mkMerge [
+    {
+      hasBluetooth = true;
+    }
+    sharedOptions
+  ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = lib.mkForce "25.11";
-    solarsystem = lib.recursiveUpdate {
-      profiles = {
-        nixvim = true;
-      };
-    } sharedOptions;
+    imports = [
+      ../../../profiles/home/gaming
+      ../../../profiles/home/nixvim
+    ];
+    home.stateVersion = "25.11";
+    solarsystem = sharedOptions;
   };
 }

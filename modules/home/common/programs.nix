@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 {
@@ -11,15 +10,6 @@
       nix-your-shell = {
         enable = true;
         enableZshIntegration = true;
-      };
-      bat = {
-        enable = true;
-        extraPackages = with pkgs.bat-extras; [
-          batdiff
-          batman
-          # batgrep
-          batwatch
-        ];
       };
       mpv.enable = true;
       jq.enable = true;

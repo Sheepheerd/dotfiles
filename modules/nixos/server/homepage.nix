@@ -5,8 +5,9 @@
 }:
 
 let
+  baseDomain = config.solarsystem.server.domain;
   serviceName = "homepage";
-  domain = "dash.heerd.dev";
+  domain = "dash.${baseDomain}";
   servicePort = 8092;
   server = config.solarsystem.modules.server;
 
@@ -15,7 +16,7 @@ let
     enabled: name: sub: icon: description:
     lib.optional enabled {
       ${name} = {
-        href = "https://${sub}.heerd.dev";
+        href = "https://${sub}.${baseDomain}";
         inherit icon description;
       };
     };
@@ -64,13 +65,16 @@ in
         {
           Money =
             mkService server.firefly-iii "Firefly III" "bank" "firefly-iii.png" "Budget & transactions"
-            ++ mkService server.firefly-iii "Data Importer" "bank-import" "firefly-iii.png" "SimpleFIN bank import"
+            ++
+              mkService server.firefly-iii "Data Importer" "bank-import" "firefly-iii.png"
+                "SimpleFIN bank import"
             ++ mkService server.sure "Sure" "sure" "sure.png" "Net worth & investments";
         }
         {
           Media =
             mkService server.jellyfin "Jellyfin" "movies" "jellyfin.png" "Movies & shows"
             ++ mkService server.navidrome "Navidrome" "music" "navidrome.png" "Music"
+            ++ mkService server.koel "Koel" "koel" "koel.png" "Music uploads & library"
             ++ mkService server.calibre "Calibre" "books" "calibre-web.png" "Books"
             ++ mkService server.immich "Immich" "images" "immich.png" "Photos";
         }
@@ -81,14 +85,16 @@ in
             ++ mkService server.paperless "Paperless" "paperless" "paperless-ngx.png" "Documents"
             ++ mkService server.nextcloud "Nextcloud" "nextcloud" "nextcloud.png" "Files"
             ++ mkService server.radicale "Radicale" "radical" "radicale.png" "Calendar & contacts"
-            ++ mkService server.futo-notes "Notes" "notes" "mdi-note-text" "FUTO notes";
+            ++ mkService server.futo-notes "Notes" "notes" "mdi-note-text" "FUTO notes"
+            ++ mkService server.vaultwarden "Vaultwarden" "vault" "vaultwarden.png" "Passwords"
+            ++ mkService server.headplane "Headplane" "hp" "headscale.png" "Tailnet admin";
         }
       ];
     };
 
     # Nginx virtual host w/ ACME DNS
     services.nginx.virtualHosts.${domain} = {
-      useACMEHost = "heerd.dev";
+      useACMEHost = baseDomain;
       forceSSL = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString servicePort}";

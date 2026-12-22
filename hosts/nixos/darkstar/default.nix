@@ -10,33 +10,35 @@ let
     isLaptop = true;
     isNixos = true;
     isLinux = true;
-    # sharescreen = "eDP-1";
-    profiles = {
-      minimal = true;
-    };
   };
 in
 {
 
   imports = [
     ./hardware-configuration.nix
+    ../../../profiles/nixos/minimal
   ];
   boot.supportedFilesystems = [ "ntfs" ];
+  # Never bump this: it is the release this host's stateful data follows, not
+  # the NixOS version it runs. Per host, so one host's change can't move another.
+  system.stateVersion = "26.05";
+
   networking = {
     hostName = "darkstar";
   };
 
-  solarsystem = lib.recursiveUpdate {
-    hasBluetooth = true;
-    modules.youtube = true;
-    modules.dolphin = true;
-  } sharedOptions;
+  solarsystem = lib.mkMerge [
+    {
+      hasBluetooth = true;
+      modules.youtube = true;
+      modules.dolphin = true;
+    }
+    sharedOptions
+  ];
 
   home-manager.users."${mainUser}" = {
-    home.stateVersion = lib.mkForce "26.05";
-    solarsystem = lib.recursiveUpdate {
-      # lowResolution = "1280x800";
-      # highResolution = "1920x1080";
-    } sharedOptions;
+    imports = [ ../../../profiles/home/minimal ];
+    home.stateVersion = "26.05";
+    solarsystem = sharedOptions;
   };
 }

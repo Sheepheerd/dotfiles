@@ -27,12 +27,14 @@
           libqalculate
         ];
 
-        extraNixosPackages = lib.optionals config.solarsystem.isNixos [
-          vesktop
-          discord
-          pear-desktop
+        extraNixosPackages =
+          lib.optionals (config.solarsystem.isNixos && config.solarsystem.modules.desktop)
+            [
+              vesktop
+              # discord
+              pear-desktop
 
-        ];
+            ];
       in
       basePackages ++ extraNixosPackages;
   };

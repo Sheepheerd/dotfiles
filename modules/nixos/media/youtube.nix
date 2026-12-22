@@ -44,8 +44,10 @@ in
         blender
         zoom-us
         inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
+        python3
         uv
         godot-ai
+        chromium
       ]
       ++ lib.optional pkgs.stdenv.hostPlatform.isAarch64 inputs.nxasahi.packages.aarch64-linux.default;
 

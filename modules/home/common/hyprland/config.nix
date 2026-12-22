@@ -295,7 +295,6 @@ in
 
         -- Lock lid on close
         hl.bind("switch:on:Lid Switch", exec("hyprlock --immediate"))
-        hl.bind("switch:off:Lid Switch", exec("hyprlock --immediate"))
 
         hl.bind("SUPER + SHIFT + E", exec("$HOME/.scripts/powermenu.sh"))
         hl.bind("SUPER + SPACE", exec("fuzzel"))

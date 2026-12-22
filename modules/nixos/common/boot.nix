@@ -16,7 +16,8 @@
         timeout = 2;
       };
 
-      kernelPackages = lib.mkIf (!config.solarsystem.asahi) (lib.mkDefault pkgs.linuxPackages_latest);
+      # Asahi hosts get their kernel from apple-silicon-support (normal priority)
+      kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
       initrd.enable = true;
 

@@ -1,10 +1,14 @@
 {
-  lib,
-  ...
-}:
-let
-  importNames = lib.solarsystem.readNix "modules/home/nvim/plugins";
-in
-{
-  imports = lib.solarsystem.mkImports importNames "modules/home/nvim/plugins";
+  imports = [
+    ./autocommands.nix
+    ./completion
+    ./git
+    ./keymappings.nix
+    ./languages
+    ./lsp
+    ./sets
+    ./snippets
+    ./telescope
+    ./utils
+  ];
 }

@@ -1,18 +1,16 @@
 {
-  lib,
-  config,
   pkgs,
   self,
+  inputs,
   ...
 }:
 
-let
-  cfg = config.solarsystem.modules;
-in
 {
-  options.solarsystem.modules.stylix = lib.mkEnableOption "Enable stylix config";
+  # Imported only by the profiles that theme with it (reduced, gaming), so the
+  # stylix options exist only on those hosts
+  imports = [ inputs.stylix.nixosModules.stylix ];
 
-  config = lib.mkIf cfg.stylix {
+  config = {
     stylix = {
       base16Scheme = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
       image = "${self}/wallpaper/dark.png";
