@@ -28,6 +28,10 @@ Singleton {
     readonly property var volume: [0xf057f, 0xf0580, 0xf057e].map(glyph)
     readonly property string volumeMuted: glyph(0xf075f)
 
+    readonly property string bell: glyph(0xf009a)
+    readonly property string bellOff: glyph(0xf009b)
+    readonly property string close: glyph(0xf0156)
+
     readonly property string clock: glyph(0xf017)
     readonly property string calendar: glyph(0xf073)
 

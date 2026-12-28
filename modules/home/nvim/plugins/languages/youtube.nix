@@ -110,7 +110,7 @@ in
         callback.__raw = ''
           function()
             vim.schedule(function()
-              if vim.fn.exists("#goyo") == 0 then
+              if vim.fn.exists("#goyo") == 0 and not vim.g.notes_popup then
                 vim.cmd("Goyo")
               end
             end)

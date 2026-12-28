@@ -28,6 +28,25 @@ ShellRoot {
         }
     }
 
+    IpcHandler {
+        target: "notifications"
+
+        function toggle(): void {
+            Notifs.toggleCenter();
+        }
+
+        function clear(): void {
+            Notifs.clear();
+        }
+
+        function silence(): void {
+            Notifs.dnd = !Notifs.dnd;
+        }
+    }
+
+    NotificationPopups {}
+    NotificationCenter {}
+
     Variants {
         // One bar per monitor, matching waybar's `all-outputs`.
         model: Quickshell.screens

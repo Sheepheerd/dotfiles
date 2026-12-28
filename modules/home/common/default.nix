@@ -3,7 +3,6 @@
     ./age.nix
     ./desktop.nix
     ./direnv.nix
-    ./dunst.nix
     ./eza.nix
     ./firefox.nix
     ./fonts.nix

@@ -1,7 +1,5 @@
 {
   lib,
-  pkgs,
-  inputs,
   ...
 }:
 let
@@ -23,10 +21,6 @@ in
   # Never bump this: it is the release this host's stateful data follows, not
   # the NixOS version it runs. Per host, so one host's change can't move another.
   system.stateVersion = "26.05";
-
-  environment.systemPackages = [
-    inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
 
   # Data disks must not hold up boot: with a dead disk solis should still come
   # up with SSH. Services that keep data on them set RequiresMountsFor, so
@@ -59,6 +53,7 @@ in
     sharedOptions
     {
       hasBluetooth = false;
+      modules.ai = true;
 
       server = {
         domain = "heerd.dev";

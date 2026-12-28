@@ -42,6 +42,7 @@ PanelWindow {
 
         Tray {}
         Volume {}
+        Bell {}
         Clock {}
     }
 

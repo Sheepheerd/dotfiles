@@ -22,7 +22,6 @@ in
       enable = true;
       # package = pkgs.stable.pipewire;
       pulse.enable = true;
-      jack.enable = true;
       audio.enable = true;
       wireplumber.enable = true;
       alsa = {

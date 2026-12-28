@@ -9,7 +9,7 @@ let
   cfg = config.solarsystem.modules.quickshell;
 in
 {
-  options.solarsystem.modules.quickshell = lib.mkEnableOption "Enable the quickshell status bar";
+  options.solarsystem.modules.quickshell = lib.mkEnableOption "Enable the quickshell status bar and notification daemon";
 
   config = lib.mkIf cfg {
     home.packages = [ pkgs.quickshell ];
@@ -23,7 +23,7 @@ in
 
     systemd.user.services.quickshell = {
       Unit = {
-        Description = "Quickshell status bar";
+        Description = "Quickshell status bar and notifications";
         PartOf = [ "graphical-session.target" ];
         After = [ "graphical-session.target" ];
         # The QML lives outside the unit, so name its store path here to get

@@ -25,4 +25,7 @@ Singleton {
     readonly property int margin: 5
     readonly property int pillHeight: barHeight - margin * 2
     readonly property int pillRadius: 16
+
+    readonly property int cardWidth: 380
+    readonly property int cardGap: 10
 }

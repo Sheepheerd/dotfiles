@@ -136,10 +136,6 @@
           action = "lsp_references";
           options.desc = "Go to References";
         };
-        "gd" = {
-          action = "lsp_definitions";
-          options.desc = "Go to definitions";
-        };
         "gT" = {
           action = "lsp_type_definitions";
           options.desc = "Type definitions";

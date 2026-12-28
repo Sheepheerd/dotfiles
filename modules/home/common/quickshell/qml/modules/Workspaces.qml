@@ -10,6 +10,11 @@ Item {
     // number.
     readonly property var workspaces: Hyprland.workspaces.values.filter(ws => ws.id > 0).sort((a, b) => a.id - b.id)
 
+    // hyprland.lua is in use, so dispatches are Lua expressions too.
+    function focus(workspace: var): void {
+        Hyprland.dispatch(`hl.dsp.focus({ workspace = ${JSON.stringify(workspace)} })`);
+    }
+
     implicitWidth: pill.implicitWidth + Theme.margin * 2
     implicitHeight: Theme.barHeight
 
@@ -63,7 +68,7 @@ Item {
 
                         anchors.fill: parent
                         hoverEnabled: true
-                        onClicked: button.modelData.activate()
+                        onClicked: root.focus(button.modelData.id)
                     }
                 }
             }
@@ -75,6 +80,6 @@ Item {
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.NoButton
-        onWheel: event => Hyprland.dispatch(event.angleDelta.y > 0 ? "workspace -1" : "workspace +1")
+        onWheel: event => root.focus(event.angleDelta.y > 0 ? "e-1" : "e+1")
     }
 }

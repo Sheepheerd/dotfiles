@@ -7,21 +7,7 @@
 let
   cfg = config.solarsystem.modules.fuzzel;
 
-  # Same source of truth as hyprlock: the sddm greeter's theme.conf, which is
-  # itself lifted from the quickshell bar. Plain `key=value` lines plus comments.
-  palette = lib.pipe ../../nixos/client/sddm/theme/theme.conf [
-    builtins.readFile
-    (lib.splitString "\n")
-    (lib.filter (line: lib.hasInfix "=" line && !lib.hasPrefix "#" line))
-    (map (
-      line:
-      let
-        parts = lib.splitString "=" line;
-      in
-      lib.nameValuePair (lib.head parts) (lib.concatStringsSep "=" (lib.tail parts))
-    ))
-    lib.listToAttrs
-  ];
+  palette = import ./palette.nix { inherit lib; };
 
   # fuzzel wants rrggbbaa with no leading `#`.
   rgba = hex: alpha: "${lib.removePrefix "#" hex}${alpha}";

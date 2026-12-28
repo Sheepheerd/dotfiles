@@ -9,6 +9,7 @@
   # Define the main LSP option
   options.solarsystem.modules.nixvim.lsp = {
     enable = lib.mkEnableOption "nixvim lsp";
+    bundleClangd = lib.mkEnableOption "a fallback clangd from pkgs.clang-tools (pulls in clang and LLVM, over 1 GiB)";
     servers = {
       ghdl_ls = lib.mkEnableOption "ghdl_ls LSP server";
       arduino_language_server = lib.mkEnableOption "arduino_language_server LSP server";
@@ -138,7 +139,7 @@
           };
           clangd = lib.mkIf config.solarsystem.modules.nixvim.lsp.servers.clangd {
             # Resolved from PATH so a project devshell (e.g. esp-clang) wins;
-            # pkgs.clang-tools is appended below as the fallback.
+            # set bundleClangd to append pkgs.clang-tools as a fallback.
             package = null;
             enable = true;
             config.cmd = [
@@ -202,9 +203,6 @@
           html = lib.mkIf config.solarsystem.modules.nixvim.lsp.servers.html {
             enable = true;
           };
-          rust_analyzer = lib.mkIf config.solarsystem.modules.nixvim.lsp.servers.rust {
-            enable = true;
-          };
           verible = lib.mkIf config.solarsystem.modules.nixvim.lsp.servers.verilog {
             enable = true;
           };
@@ -217,6 +215,10 @@
               ];
             };
           };
+          # TODO: fix arduino. arduino-cli is not installed (only works if a devshell
+          # provides it), clangd is no longer bundled by default (see bundleClangd),
+          # and the -cli-config path is hardcoded to /home/sheep, which is wrong on
+          # darwin (use config.home.homeDirectory).
           arduino_language_server =
             lib.mkIf config.solarsystem.modules.nixvim.lsp.servers.arduino_language_server
               {
@@ -244,11 +246,13 @@
         };
       };
 
-      extraPackagesAfter = lib.mkIf config.solarsystem.modules.nixvim.lsp.servers.clangd [
+      extraPackagesAfter = lib.mkIf config.solarsystem.modules.nixvim.lsp.bundleClangd [
         pkgs.clang-tools
       ];
 
       plugins = {
+        # Supplies the default cmd, filetypes and root markers for lsp.servers.
+        lspconfig.enable = true;
         java = {
           enable = false;
           settings = {

@@ -8,22 +8,7 @@
 let
   cfg = config.solarsystem.modules.hyprland;
 
-  # The sddm greeter's theme.conf is the source of truth for the palette and
-  # font, so the lock screen and the login screen cannot drift apart. It is
-  # plain `key=value` lines plus comments.
-  palette = lib.pipe ../../../nixos/client/sddm/theme/theme.conf [
-    builtins.readFile
-    (lib.splitString "\n")
-    (lib.filter (line: lib.hasInfix "=" line && !lib.hasPrefix "#" line))
-    (map (
-      line:
-      let
-        parts = lib.splitString "=" line;
-      in
-      lib.nameValuePair (lib.head parts) (lib.concatStringsSep "=" (lib.tail parts))
-    ))
-    lib.listToAttrs
-  ];
+  palette = import ../palette.nix { inherit lib; };
 
   # hyprlock wants rgb(rrggbb) for colour options, and `#` starts a comment,
   # so inside pango markup it has to be escaped as `##`.

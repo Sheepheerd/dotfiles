@@ -7,6 +7,8 @@
 
 let
   isLaptop = config.solarsystem.isLaptop;
+  palette = import ../palette.nix { inherit lib; };
+  rgb = hex: "rgb(${lib.removePrefix "#" hex})";
   hyprlandEnabled = config.solarsystem.modules.hyprland;
   browser = "firefox";
   terminal = "ghostty";
@@ -37,6 +39,19 @@ let
       min) $bctl -q set 0 ;;
     esac
   '';
+
+  # SUPER+N scratchpad. Saves by itself, so hiding or killing it loses nothing.
+  notes = pkgs.writeShellScript "notes" ''
+    file="$HOME/Documents/notes.md"
+    mkdir -p "$(dirname "$file")"
+    touch "$file"
+    exec ${terminal} --class=${notesClass} --title=notes -e nvim \
+      --cmd "let g:notes_popup = 1" \
+      -c "autocmd TextChanged,TextChangedI,FocusLost <buffer> silent! update" \
+      -c "lua vim.diagnostic.enable(false)" \
+      "$file"
+  '';
+  notesClass = "com.mitchellh.ghostty.notes";
 
   monitor =
     if isLaptop then
@@ -151,14 +166,15 @@ in
             border_size = 2;
 
             col = {
-              active_border = "rgba(FFFFFF50)";
-              inactive_border = "rgba(382D2Eff)";
+              active_border = rgb palette.subdued;
+              inactive_border = rgb palette.border;
             };
           };
 
           misc = {
             disable_hyprland_logo = true;
             disable_splash_rendering = true;
+            background_color = rgb palette.background;
             mouse_move_enables_dpms = true;
             # vfr = true;
             vrr = 0;
@@ -173,7 +189,7 @@ in
           };
 
           decoration = {
-            rounding = 6;
+            rounding = 10;
 
             active_opacity = 1.0;
             inactive_opacity = 0.8;
@@ -263,7 +279,6 @@ in
           hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
           hl.exec_cmd("${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1")
-          hl.exec_cmd("swww-daemon")
 
           hl.exec_cmd("wl-clip-persist --clipboard both")
           hl.exec_cmd("wl-paste --watch cliphist store")
@@ -282,8 +297,18 @@ in
         -- Keybinds
         local exec = hl.dsp.exec_cmd
 
-        -- notes
-        hl.bind("SUPER + N", exec(terminal .. " -e vim ~/tmp/notes"))
+        -- notes: floating neovim on its own special workspace, started on
+        -- first use and only hidden after that
+        hl.workspace_rule({ workspace = "special:notes", on_created_empty = "${notes}" })
+        hl.window_rule({
+          name = "notes",
+          match = { class = [[^${lib.escapeRegex notesClass}$]] },
+          workspace = "special:notes",
+          float = true,
+          size = "monitor_w*0.5 monitor_h*0.6",
+          center = true,
+        })
+        hl.bind("SUPER + N", hl.dsp.workspace.toggle_special("notes"))
 
         -- applications
         hl.bind("SUPER + Return", exec(terminal .. " --gtk-single-instance=true"))
@@ -292,6 +317,7 @@ in
         hl.bind("SUPER + B", exec(browser))
         hl.bind("SUPER + SHIFT + B", exec("systemctl --user restart quickshell")) -- Reload the bar
         hl.bind("SUPER + W", exec("qs ipc call bar toggle")) -- Hide/show the bar
+        hl.bind("SUPER + SHIFT + N", exec("qs ipc call notifications toggle")) -- Notification centre
 
         -- Lock lid on close
         hl.bind("switch:on:Lid Switch", exec("hyprlock --immediate"))

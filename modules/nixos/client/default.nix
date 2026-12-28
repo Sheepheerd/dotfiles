@@ -1,5 +1,6 @@
 {
   imports = [
+    ./ai.nix
     ./amd.nix
     ./appimage.nix
     ./blueman.nix

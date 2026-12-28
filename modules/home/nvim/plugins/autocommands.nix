@@ -12,14 +12,5 @@
       pattern = "help";
       command = "wincmd L";
     }
-
-    # Enable spellcheck for some filetypes
-    {
-      event = "FileType";
-      pattern = [
-        "markdown"
-      ];
-      command = "setlocal spell spelllang=en";
-    }
   ];
 }

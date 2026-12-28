@@ -72,6 +72,7 @@ in
       # firewall = lib.mkForce true;
       # wallpaper = self + /files/wallpaper/lenovowp.png;
       hasBluetooth = true;
+      modules.ai = true;
       # rootDisk = "/dev/nvme0n1";
       modules.youtube = true;
       modules.minecraft = true;

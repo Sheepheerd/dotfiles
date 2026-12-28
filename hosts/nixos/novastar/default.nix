@@ -76,6 +76,7 @@ in
   solarsystem = lib.mkMerge [
     {
       hasBluetooth = true;
+      modules.ai = true;
       # modules.minecraft = true;
       modules.youtube = false;
 

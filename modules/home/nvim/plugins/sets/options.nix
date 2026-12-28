@@ -7,6 +7,8 @@
       loaded_python_provider = 0; # Python 2
     };
 
+    withRuby = false;
+
     clipboard = {
       # Use system clipboard
       register = "unnamedplus";

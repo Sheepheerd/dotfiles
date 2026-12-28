@@ -15,7 +15,6 @@
       programs = lib.mkDefault true;
       firefox = lib.mkDefault true;
       gnome-keyring = lib.mkDefault true;
-      mako = lib.mkDefault true;
       ghostty = lib.mkDefault true;
       gtk = lib.mkDefault true;
       # orcaSlicer = lib.mkDefault true;

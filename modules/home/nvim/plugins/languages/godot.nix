@@ -86,8 +86,14 @@ in
       plugins = {
         dap.enable = true;
         dap-ui.enable = true;
-        # gdscript/gdshader/godot_resource ship in nixvim's default grammar set.
-        treesitter.enable = true;
+        treesitter = {
+          enable = true;
+          grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
+            gdscript
+            gdshader
+            godot_resource
+          ];
+        };
       };
 
       extraConfigLua = ''

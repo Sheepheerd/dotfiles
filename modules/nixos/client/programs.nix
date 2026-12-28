@@ -2,7 +2,6 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -21,8 +20,6 @@ in
     environment.systemPackages = with pkgs; [
       thunar-archive-plugin
       thunar-volman
-      inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
-
     ];
     programs = {
       thunar.enable = true;

@@ -1,24 +1,16 @@
+{ lib, config, ... }:
+let
+  cfg = config.solarsystem.modules.nixvim;
+in
 {
-  programs.nixvim = {
-    plugins.crates = {
-      enable = true;
-    };
-    plugins.rustaceanvim = {
-      enable = true;
-      settings = {
-        tools.float_win_config.border = "rounded";
-        # server = {
-        #   cmd = [ "rustup" "run" "nightly" "rust-analyzer" ];
-        #   default_settings = {
-        #     rust-analyzer = {
-        #       check = { command = "clippy"; };
-        #       inlayHints = { lifetimeElisionHints = { enable = "always"; }; };
-        #     };
-        #   };
-        #   standalone = false;
-        # };
+  # rustaceanvim starts rust-analyzer itself, so lsp.nix must not enable it too.
+  config = lib.mkIf (cfg.enable && cfg.lsp.enable && cfg.lsp.servers.rust) {
+    programs.nixvim.plugins = {
+      crates.enable = true;
+      rustaceanvim = {
+        enable = true;
+        settings.tools.float_win_config.border = "rounded";
       };
     };
-
   };
 }
