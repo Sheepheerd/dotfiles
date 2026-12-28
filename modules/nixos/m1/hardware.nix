@@ -79,11 +79,27 @@
     # Only useful with the fairydust kernel above.
     # boot.kernelParams = [ "appledrm.hdmi_audio=1" ];
 
-    programs.x86-on-arm = {
-      enable = true;
-      steam.enable = true; # Optional desktop application
-      wine.enable = true; # Optional Wine launcher
-    };
+    # FEX / x86-on-arm disabled for now. Uncomment the overlay and the
+    # programs.x86-on-arm block below to bring it back.
+    # FEX's CMakeLists passes DEPENDS to install(CODE ...), which CMake >= 4.5
+    # rejects ("install CODE given unknown argument"). Drop those lines. Must
+    # run before nix-x86-on-aarch64's overlay, which builds on prev.fex.
+    # Remove once upstream FEX (or nix-x86-on-aarch64) fixes it.
+    # nixpkgs.overlays = lib.mkBefore [
+    #   (_final: prev: {
+    #     fex = prev.fex.overrideAttrs (old: {
+    #       postPatch = (old.postPatch or "") + ''
+    #         sed -i -E '/^\s*DEPENDS guest-libs(-32)?\s*$/d' CMakeLists.txt
+    #       '';
+    #     });
+    #   })
+    # ];
+
+    # programs.x86-on-arm = {
+    #   enable = true;
+    #   steam.enable = true; # Optional desktop application
+    #   wine.enable = true; # Optional Wine launcher
+    # };
 
     # FIXME
     boot.extraModulePackages = with config.boot.kernelPackages; [

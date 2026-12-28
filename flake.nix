@@ -58,16 +58,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-xilinx = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "gitlab:doronbehar/nix-xilinx";
-    };
-
-    nix-matlab = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "gitlab:doronbehar/nix-matlab";
-    };
-
     nixgl.url = "github:guibou/nixGL";
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";

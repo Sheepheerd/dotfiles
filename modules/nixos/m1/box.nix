@@ -5,19 +5,11 @@
   ...
 }:
 
-let
-  matlabScript = pkgs.writeShellScriptBin "matlab" ''
-    #!/usr/bin/env bash
-    set -euo pipefail
-    distrobox enter steam -- muvm -- FEXBash "/home/sheep/matlab/bin/matlab"
-  '';
-in
 {
-  options.solarsystem.modules.box = lib.mkEnableOption "Install scripts for Asahi Fedora Steam Distrobox and MATLAB launcher";
+  options.solarsystem.modules.box = lib.mkEnableOption "Install scripts for Asahi Fedora Steam Distrobox";
 
   config = lib.mkIf config.solarsystem.modules.box {
     environment.systemPackages = [
-      matlabScript
       pkgs.distrobox
       # pkgs.muvm
       # pkgs.muvm
