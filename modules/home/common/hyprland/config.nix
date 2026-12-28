@@ -365,11 +365,11 @@ in
         hl.bind("XF86AudioNext", exec("playerctl next"))
         hl.bind("XF86AudioPrev", exec("playerctl previous"))
         hl.bind("XF86AudioStop", exec("playerctl stop"))
-        hl.bind("XF86AudioMute", exec("amixer set Master 1+ toggle"))
+        hl.bind("XF86AudioMute", exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
 
         -- binds that repeat when held
-        hl.bind("XF86AudioRaiseVolume", exec("amixer set Master 5%+"), { repeating = true })
-        hl.bind("XF86AudioLowerVolume", exec("amixer set Master 5%-"), { repeating = true })
+        hl.bind("XF86AudioRaiseVolume", exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
+        hl.bind("XF86AudioLowerVolume", exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
 
         -- laptop brightness, works while locked
         hl.bind("XF86MonBrightnessUp", exec("${brightness} up"), { locked = true, repeating = true })
