@@ -299,7 +299,11 @@ in
 
         -- notes: floating neovim on its own special workspace, started on
         -- first use and only hidden after that
-        hl.workspace_rule({ workspace = "special:notes", on_created_empty = "${notes}" })
+        hl.on("workspace.created", function(ws)
+          if ws.name == "special:notes" and ws.is_empty then
+            hl.exec_cmd("${notes}")
+          end
+        end)
         hl.window_rule({
           name = "notes",
           match = { class = [[^${lib.escapeRegex notesClass}$]] },
