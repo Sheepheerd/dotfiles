@@ -7,7 +7,7 @@
 }:
 
 {
-  options.solarsystem.modules.ai = lib.mkEnableOption "AI tooling (claude-code, python and node)";
+  options.solarsystem.modules.ai = lib.mkEnableOption "AI tooling (claude-code, pi, python and node)";
 
   config = lib.mkIf config.solarsystem.modules.ai {
     environment.systemPackages = [

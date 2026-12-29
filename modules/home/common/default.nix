@@ -16,6 +16,7 @@
     ./omniwm
     ./packages.nix
     ./programs.nix
+    ./qt.nix
     ./quickshell
     ./settings.nix
     ./sharedsetup.nix
