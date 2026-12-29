@@ -6,19 +6,31 @@
       inherit (self) outputs;
       inherit (outputs) lib;
 
+      # Hosts built from a nixpkgs other than inputs.nixpkgs. novastar uses the
+      # one Aurora pins, so its kernel, Mesa and other overlaid packages come
+      # from Aurora's cache instead of being compiled.
+      hostNixpkgs = {
+        novastar = inputs.aurora.inputs.nixpkgs;
+      };
+
       mkNixosHost =
         { minimal }:
         configName:
-        lib.nixosSystem {
+        let
+          nixpkgs = hostNixpkgs.${configName} or inputs.nixpkgs;
+          hostLib = lib.solarsystem.mkLib nixpkgs;
+        in
+        hostLib.nixosSystem {
           specialArgs = {
             inherit
               inputs
               outputs
-              lib
               self
               minimal
               configName
+              nixpkgs
               ;
+            lib = hostLib;
           };
           modules = [
             inputs.agenix.nixosModules.default

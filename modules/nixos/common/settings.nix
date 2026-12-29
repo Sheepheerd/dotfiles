@@ -3,7 +3,7 @@
   pkgs,
   config,
   outputs,
-  inputs,
+  nixpkgs, # the nixpkgs this host is built from (nix/hosts.nix)
   ...
 }:
 let
@@ -42,9 +42,9 @@ let
         dates = "weekly";
       };
       channel.enable = false;
-      registry = rec {
-        nixpkgs.flake = inputs.nixpkgs;
-        n = nixpkgs;
+      registry = {
+        nixpkgs.flake = nixpkgs;
+        n.flake = nixpkgs;
       };
       # nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
     };

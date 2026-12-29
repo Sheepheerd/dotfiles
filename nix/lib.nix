@@ -24,14 +24,22 @@ let
 
       readHosts = type: lib.attrNames (builtins.readDir "${self}/hosts/${type}");
     };
-in
-{
-  flake = _: {
-    lib = inputs.nixpkgs.lib.extend (
+
+  # Our lib on top of a given nixpkgs. nixosSystem builds a host from the
+  # nixpkgs its lib came from.
+  mkLib =
+    nixpkgs:
+    nixpkgs.lib.extend (
       _: _: {
-        solarsystem = solarsystem;
+        solarsystem = solarsystem // {
+          inherit mkLib;
+        };
         hm = inputs.home-manager.lib.hm;
       }
     );
+in
+{
+  flake = _: {
+    lib = mkLib inputs.nixpkgs;
   };
 }

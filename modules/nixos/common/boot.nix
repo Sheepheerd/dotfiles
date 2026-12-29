@@ -16,7 +16,7 @@
         timeout = 2;
       };
 
-      # Asahi hosts get their kernel from apple-silicon-support (normal priority)
+      # Apple Silicon hosts get their kernel from Aurora (normal priority)
       kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
       initrd.enable = true;
