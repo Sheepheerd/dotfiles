@@ -27,6 +27,13 @@ in
   # the NixOS version it runs. Per host, so one host's change can't move another.
   system.stateVersion = "26.05";
 
+  # The Aurora Installer's layout: GRUB, an ext4 /boot and the ESP at /boot/efi.
+  # Aurora enables GRUB when systemd-boot is off.
+  boot.loader = {
+    systemd-boot.enable = lib.mkForce false;
+    efi.efiSysMountPoint = "/boot/efi";
+  };
+
   networking = {
     hostName = "novastar";
   };
